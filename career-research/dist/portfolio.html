@@ -19,14 +19,14 @@
       <nav aria-label="Portfolio navigation">
         <a href="#work">Work</a>
         <a href="resume.html">Résumé</a>
-        <a href="https://github.com/oa356">GitHub</a>
-        <a href="https://www.linkedin.com/in/olumuyiwa-akinde-4950a9322">LinkedIn</a>
+        <a href="https://github.com/oa356">GitHub profile</a>
+        <a href="https://www.linkedin.com/in/olumuyiwa-akinde-4950a9322">LinkedIn profile</a>
       </nav>
     </div>
   </header>
-  <main id="main" class="wrap">
+  <main id="main" class="wrap" tabindex="-1">
     <div class="toolbar">
-      <p class="meta">Portfolio draft · November 2026</p>
+      <p class="meta">Portfolio · November 2026</p>
       <nav class="layout-nav" aria-label="Presentation layout">
         <span class="layout-caption">Layout</span>
         <a data-option="grid" href="portfolio.html?layout=grid">Evidence grid</a>
@@ -59,33 +59,56 @@
         <a class="figure-link" href="https://github.com/oa356/residence-hall-operations-analysis/blob/main/reports/tables/category_summary.csv">View the category data</a>
       </figure>
     </section>
-    <section id="work" aria-labelledby="work-heading">
+    <section id="work" aria-labelledby="work-heading" tabindex="-1">
       <div class="section-head">
         <h2 id="work-heading">Selected work</h2>
-        <p>Individual, analytics, and team projects</p>
+        <nav class="project-jumps" aria-label="Jump to a project">
+          <a href="#finder">Campus Resource Finder</a>
+          <a href="#bench-bolt">Bench &amp; Bolt</a>
+          <a href="#maintenance">Residence Hall Maintenance</a>
+        </nav>
       </div>
       <div class="cases">
-        <article class="case" id="finder">
+        <article class="case" id="finder" tabindex="-1">
           <header class="case-head">
             <p class="eyebrow">Individual application</p>
             <h3>Campus Resource Finder</h3>
             <p class="stage">Working local app · November 2026</p>
           </header>
           <div class="case-story">
-            <p>A commuter remembers “transit” but types <code>trasnit</code>. The finder suggests Transit Desk and lets the student bookmark it for the next visit.</p>
-            <p>I chose the commuter workflow and defined what a useful suggestion should do. Codex implemented the Django app and ran the checks. The search shows literal matches first and offers suggestions when those come up empty.</p>
+            <p>A commuter types <code>trasnit</code>, finds Transit Desk under “Possible matches,” and bookmarks it. The bookmark returns in the student’s private dashboard after sign-in.</p>
+            <p>I chose the commuter workflow and set the search success criteria. Codex built the Django app and ran the checks. Literal matches come first. Suggestions appear when the literal search is empty.</p>
           </div>
           <div class="case-evidence">
             <h4>What the checks showed</h4>
-            <p>Six tests passed. All five typo cases returned the intended service in the first three suggestions. A fresh session recovered the saved bookmark. The directory has five fictional services.</p>
+            <p>Eight tests passed. All five synthetic typos put the intended service in the top three. The saved bookmark returned after sign-in and a server restart. The practice directory has five fictional services.</p>
             <div class="links">
-              <a href="https://github.com/oa356/is218-class/tree/main/creative-exploration/app">App and setup</a>
-              <a href="https://github.com/oa356/is218-class/blob/main/creative-exploration/app/finder/tests.py">Test cases</a>
-              <a href="https://github.com/oa356/is218-class/blob/main/creative-exploration/README.md#review-2--first-working-slice">Recorded results</a>
+              <a href="https://is218-directory-search-exploration.akindemuyi18.chatgpt.site/#integrated-build">Finder research and results</a>
+              <a href="https://github.com/oa356/is218-class/tree/main/creative-exploration/app">Django app and setup</a>
+              <a href="https://github.com/oa356/is218-class/blob/main/creative-exploration/app/finder/tests.py">Finder test cases</a>
             </div>
           </div>
         </article>
-        <article class="case" id="maintenance">
+        <article class="case" id="bench-bolt" tabindex="-1">
+          <header class="case-head">
+            <p class="eyebrow">Group project</p>
+            <h3>Bench &amp; Bolt</h3>
+            <p class="stage">In progress · Design and acceptance checks</p>
+          </header>
+          <div class="case-story">
+            <p>A fictional bike shop needs to track walk-in repair inquiries. In the proposed flow, a rider who asks for Tuesday receives a reference number and a receipt marked “Pending review.”</p>
+            <p>With AI assistance, I drafted the staff and rider intake comparison, status rules and acceptance criteria. I checked the draft against the prepared repair-shop scenario and proposed taking the intake and validation slice.</p>
+          </div>
+          <div class="case-evidence">
+            <h4>What remains to test</h4>
+            <p>The planned end-to-end check traces a Tuesday inquiry from its receipt to the coordinator queue. Both should show the same reference and “Pending review.” Team ownership confirmation, implementation and this check are pending.</p>
+            <div class="links">
+              <a href="https://github.com/oa356/is218-class/blob/main/group-customer-studio/SPEC.md">Team spec and contributions</a>
+              <a href="https://github.com/oa356/is218-class/issues/3">Group review issue</a>
+            </div>
+          </div>
+        </article>
+        <article class="case" id="maintenance" tabindex="-1">
           <header class="case-head">
             <p class="eyebrow">Operations analytics</p>
             <h3>Residence Hall Maintenance</h3>
@@ -105,37 +128,36 @@
             </div>
           </div>
         </article>
-        <article class="case" id="bench-bolt">
-          <header class="case-head">
-            <p class="eyebrow">Group project</p>
-            <h3>Bench &amp; Bolt</h3>
-            <p class="stage">Planning draft · Implementation pending</p>
-          </header>
-          <div class="case-story">
-            <p>A fictional bike shop needs to track walk-in repair inquiries. A rider who asks for Tuesday should leave with a reference number and know the shop still needs to review the request.</p>
-            <p>With AI help, I drafted the scope comparison, status rules, and acceptance checks. My proposed build responsibility is intake and validation. The team's proposed second slice is the coordinator's queue and decisions.</p>
-          </div>
-          <div class="case-evidence">
-            <h4>What remains to test</h4>
-            <p>The planned team check traces a Tuesday inquiry from its receipt to the queue. Both screens should show the same reference and “Pending review.” The work split awaits team confirmation and the end-to-end check is pending.</p>
-            <div class="links">
-              <a href="https://github.com/oa356/is218-class/blob/main/group-customer-studio/SPEC.md">Team spec and contributions</a>
-              <a href="https://github.com/oa356/is218-class/issues/3">Group review issue</a>
-            </div>
-          </div>
-        </article>
+      </div>
+    </section>
+    <section class="build-record" id="integrated-build" aria-labelledby="integrated-build-heading" tabindex="-1">
+      <div>
+        <p class="eyebrow">IS218 · Portfolio Review 3</p>
+        <h2 id="integrated-build-heading">Integrated Build</h2>
+      </div>
+      <div class="build-details">
+        <p>Evidence grid is the default for a technical internship reviewer. Each card puts the project stage, my contribution and supporting links together so they can be compared quickly. Field notebook gives each project a full row for reading the same story and evidence in sequence.</p>
+        <p><strong>Checked.</strong> Both layouts showed the same cases and links. At phone widths from 320 to 430 pixels, the cards stacked without horizontal scrolling. Tab and Enter reached the work, team evidence and résumé.</p>
+        <p id="portfolio-reader-check"><strong>Classmate task pending.</strong> Compare my Finder and Bench &amp; Bolt contributions, open the Finder’s verification, then locate the résumé and both profiles. Record where the reader hesitates and which layout helps them complete the task.</p>
+        <nav class="links" aria-label="Integrated Build evidence">
+          <a href="#work">Selected portfolio projects</a>
+          <a href="index.html">Career research site</a>
+          <a href="https://github.com/oa356/is218-class/tree/main/career-research">Portfolio repository</a>
+          <a href="https://github.com/oa356/is218-class/issues/1">Portfolio review issue #1</a>
+          <a href="https://github.com/oa356/is218-class/blob/main/career-research/docs/checks.md#review-3-portfolio-checks">Verification log</a>
+        </nav>
       </div>
     </section>
     <section class="contact" id="profiles" aria-labelledby="profiles-heading">
       <div><p class="eyebrow">Professional profiles</p><h2 id="profiles-heading">Résumé &amp; contact</h2></div>
       <div class="contact-links">
-        <a href="resume.html">Read my résumé draft</a>
+        <a href="resume.html">Printable résumé</a>
         <a href="https://www.linkedin.com/in/olumuyiwa-akinde-4950a9322">Connect on LinkedIn</a>
         <a href="https://github.com/oa356">My GitHub profile</a>
       </div>
     </section>
   </main>
-  <footer><div class="wrap foot-inner"><p>Olumuyiwa Akinde · NJIT</p><nav aria-label="Portfolio sources"><a href="index.html">Career research</a><a href="https://github.com/oa356/is218-class/tree/main/career-research">Portfolio repository</a><a href="https://github.com/oa356/is218-class/blob/main/career-research/README.md#review-2-portfolio-draft">Project record</a></nav></div></footer>
+  <footer><div class="wrap foot-inner"><p>Olumuyiwa Akinde · NJIT</p><nav aria-label="Portfolio sources"><a href="index.html">Career research</a><a href="#integrated-build">Integrated Build</a></nav></div></footer>
   <script>
     const currentLayout = document.documentElement.dataset.layout;
     document.querySelector('[data-option="' + currentLayout + '"]').setAttribute("aria-current", "page");

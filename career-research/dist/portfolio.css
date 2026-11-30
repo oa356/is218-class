@@ -12,12 +12,12 @@
   --mono: "IBM Plex Mono", Consolas, ui-monospace, monospace;
 }
 *, *::before, *::after {box-sizing: border-box}
-html {scroll-margin-top: 1rem}
 body {margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.58 var(--sans)}
 h1, h2, h3, h4, p, figure, ol {margin: 0}
 a {color: inherit; text-underline-offset: .22em; text-decoration-thickness: .07em}
 a:hover {text-decoration-thickness: .16em}
-a:focus-visible {outline: 3px solid #a34612; outline-offset: 4px}
+a:focus-visible, [tabindex="-1"]:focus-visible {outline: 3px solid #a34612; outline-offset: 4px}
+main, section[id], article[id] {scroll-margin-top: 1rem}
 .wrap {width: min(78rem, calc(100% - 6rem)); margin-inline: auto}
 .skip {position: fixed; left: 1rem; top: .5rem; z-index: 10; padding: .55rem 1rem; background: white; transform: translateY(-180%)}
 .skip:focus {transform: translateY(0)}
@@ -29,7 +29,7 @@ nav, .links, .actions, .contact-links {display: flex; align-items: center; flex-
 .monogram {display: grid; place-content: center; width: 2.15rem; height: 2.15rem; padding-right: .08rem; border-radius: 50%; background: var(--green); color: var(--lime); font: italic 1.45rem/.95 var(--serif); letter-spacing: -.09em}
 .toolbar, .section-head {display: flex; align-items: center; justify-content: space-between; gap: .8rem 1.5rem; flex-wrap: wrap}
 .toolbar {padding-top: 1.5rem}
-.meta, .layout-caption, .stage, .fig-desc, .section-head > p {color: var(--muted); font-size: .9rem}
+.meta, .layout-caption, .stage, .fig-desc {color: var(--muted); font-size: .9rem}
 .layout-nav {gap: .18rem; padding: .18rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--panel)}
 .layout-caption {padding: .28rem .5rem; font-weight: 600}
 .layout-nav a {padding: .32rem .6rem; border-radius: .26rem; font-size: .89rem; font-weight: 650; text-decoration: none}
@@ -59,9 +59,11 @@ h1, h2, h3 {font-family: var(--serif); font-weight: 400; text-wrap: balance}
 .figure-link {font-size: .88rem; font-weight: 600; color: #f0f6e7}
 .feature a:focus-visible {outline-color: var(--lime)}
 .section-head {padding: 1.55rem 0 1.15rem; border-top: 2px solid var(--ink); align-items: baseline}
-.section-head h2, .contact h2 {font-size: clamp(2.2rem,4vw,3.4rem); line-height: 1.07; letter-spacing: -.047em}
+.section-head h2, .build-record h2, .contact h2 {font-size: clamp(2.2rem,4vw,3.4rem); line-height: 1.07; letter-spacing: -.047em}
+.project-jumps {gap: .3rem .95rem; color: var(--muted); font-size: .9rem; font-weight: 650}
 .cases {display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem}
 .case {min-width: 0; display: flex; flex-direction: column; padding: clamp(1.05rem,2vw,1.6rem); background: var(--panel); border: 1px solid var(--line); border-top: 4px solid #35614c; border-radius: .3rem}
+.case:target:not(:focus-visible) {outline: 2px solid var(--green); outline-offset: 3px}
 .case h3 {font-size: clamp(1.8rem,2.5vw,2.55rem); line-height: 1.04; letter-spacing: -.04em; margin: .55rem 0}
 .case-head {padding-bottom: 1rem}
 .case-story p + p {margin-top: .75rem}
@@ -71,6 +73,20 @@ h1, h2, h3 {font-family: var(--serif); font-weight: 400; text-wrap: balance}
 .links {gap: .35rem .95rem; margin-top: .8rem}
 .links a, .contact-links a {font-weight: 650}
 code {font-size: .94em; font-family: var(--mono); background: #e8efe7; border-radius: .2rem; padding: .02rem .18rem}
+.build-record {
+  display: grid;
+  grid-template-columns: minmax(0,.75fr) minmax(0,1.25fr);
+  gap: 1.15rem 2.4rem;
+  margin-top: 2.6rem;
+  padding: clamp(1.15rem,3vw,2.1rem);
+  border: 1px solid var(--line);
+  border-inline-start: .3rem solid var(--green);
+  border-radius: .3rem;
+  background: var(--panel);
+}
+.build-record h2 {margin-top: .35rem}
+.build-details p + p {margin-top: .75rem}
+.build-details .links {margin-top: 1rem}
 .contact {display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.4rem; margin: 2.6rem 0 3.4rem; padding: 1.8rem 0; border-block: 1px solid var(--line)}
 .contact h2 {font-size: 2.3rem; margin-top: .25rem}
 .contact-links {gap: .5rem 1.15rem}
@@ -107,6 +123,7 @@ html[data-layout="notebook"] code {background: #ede9db}
   .intro, html[data-layout="notebook"] .intro {grid-template-columns: 1fr; gap: 1.8rem}
   .intro h1 {font-size: clamp(3.65rem,14vw,5.4rem)}
   .case, html[data-layout="notebook"] .case {display: block}
+  .build-record {grid-template-columns: 1fr; margin-top: 1.75rem}
   html[data-layout="notebook"] .case-head {margin-bottom: .9rem}
   html[data-layout="notebook"] .case-evidence {margin-top: .9rem}
   .contact {margin-bottom: 1.8rem}

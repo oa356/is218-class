@@ -1,8 +1,29 @@
 # IS218 Portfolio Record
 
-[Career research website](https://is218-ai-career-research.akindemuyi18.chatgpt.site) · [Site source](dist/index.html) · [Verification log](docs/checks.md) · [Course portfolio brief](https://github.com/kaw393939/is218-studio/blob/main/docs/projects/portfolio.md)
+[Portfolio Integrated Build](https://is218-ai-career-research.akindemuyi18.chatgpt.site/portfolio#integrated-build) · [Career research website](https://is218-ai-career-research.akindemuyi18.chatgpt.site) · [Site source](dist/index.html) · [Verification log](docs/checks.md) · [Course portfolio brief](https://github.com/kaw393939/is218-studio/blob/main/docs/projects/portfolio.md)
 
 This is the first portfolio record, started at Review 1 and intended to carry forward through later reviews. The research site documents the evidence and choices for a future portfolio. The full career reflection and personal eligibility discussion belong in Canvas. [Creative Project Plan research site](https://is218-directory-search-exploration.akindemuyi18.chatgpt.site)
+
+## Integrated Build
+
+**Review 3 · November 30, 2026.** [Published portfolio](https://is218-ai-career-research.akindemuyi18.chatgpt.site/portfolio#integrated-build) · [Repository](https://github.com/oa356/is218-class/tree/main/career-research) · [Verification log](docs/checks.md#review-3-portfolio-checks) · [Portfolio peer issue #1](https://github.com/oa356/is218-class/issues/1).
+
+The primary reader is a technical hiring manager reviewing an internship candidate. The first task is to find the individual and group work, identify my contribution, and open the evidence. The case headings name the project. Direct labels such as **Django app and setup**, **Finder test cases**, and **Team spec and contributions** say what the links open. The stage and contribution describe how far each project got before the reader opens its links.
+
+| Presentation | Tradeoff for that reader |
+| --- | --- |
+| [Evidence grid](https://is218-ai-career-research.akindemuyi18.chatgpt.site/portfolio?layout=grid#work) | Selected default. On wide screens, the creative, group, and analytics cards appear in one row so the reader can compare their stages and evidence side by side. On a phone, the cards read vertically in the same order. |
+| [Field notebook](https://is218-ai-career-research.akindemuyi18.chatgpt.site/portfolio?layout=notebook#work) | One project per row with more width for the story and the related evidence. A reader moves down the page to compare projects. |
+
+Both layouts use the same project order, contribution wording, evidence links, résumé and profiles. The grid decision follows from the reviewer's comparison task and observed layout structure. A classmate will test which presentation is easier to use.
+
+- **Campus Resource Finder** is a working local Django app. I chose the commuter workflow and defined the expected suggestion behavior. Codex implemented the app and ran its checks. The creative record reports eight passing tests, a save that persisted after restart, and five fictional services. [Creative Integrated Build](https://is218-directory-search-exploration.akindemuyi18.chatgpt.site/#integrated-build)
+- **Bench & Bolt** is a team plan for a fictional bike repair shop. With AI assistance, I drafted the scope comparison, status rules and acceptance criteria and proposed owning intake and validation. Team ownership confirmation, implementation and the end-to-end check are pending. [Group spec](https://github.com/oa356/is218-class/blob/main/group-customer-studio/SPEC.md) · [Group issue](https://github.com/oa356/is218-class/issues/3)
+- **Residence Hall Maintenance** documents the Python cleaning pipeline, SQL metrics and Excel dashboard on synthetic requests. The repository reports 3,199 cleaned requests and 5.58 hours to assignment. The proposed urgent triage queue awaits evaluation with real data. [Analytics repository](https://github.com/oa356/residence-hall-operations-analysis)
+
+The [printable résumé](https://is218-ai-career-research.akindemuyi18.chatgpt.site/resume), [personal GitHub](https://github.com/oa356) and [LinkedIn](https://www.linkedin.com/in/olumuyiwa-akinde-4950a9322) are accessible from the portfolio navigation. Codex helped revise the portfolio and run its checks.
+
+**Classmate task · Pending.** Use the keyboard or a phone to find Campus Resource Finder and Bench & Bolt. Explain one contribution for each, identify what still needs to happen on the group project, and open the résumé. Repeat in the other layout and name where you hesitated. Record the actual observation, decision and retry in [issue #1](https://github.com/oa356/is218-class/issues/1), then swap roles in class.
 
 ## Review 2 portfolio draft
 

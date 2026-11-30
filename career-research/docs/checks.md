@@ -1,5 +1,21 @@
 # Portfolio verification
 
+## Review 3 portfolio checks
+
+November 30, 2026. Compare the [evidence grid](https://is218-ai-career-research.akindemuyi18.chatgpt.site/portfolio?layout=grid) and [field notebook](https://is218-ai-career-research.akindemuyi18.chatgpt.site/portfolio?layout=notebook) with the same task. Find Campus Resource Finder and Bench & Bolt, point to the individual contribution and team status, then open the résumé and professional profiles.
+
+| Check | How to reproduce | Observed |
+| --- | --- | --- |
+| Two presentations | Open both layouts at desktop width. Compare the case order, placement, wording and links. | At 1,280 CSS pixels the grid's three projects shared a row. The notebook used three rows. Both layouts showed the same main text, project order and links. |
+| Phone path | Emulate 320, 375, 390 and 430 CSS pixels in Chromium. Open both layouts and the résumé. | The cards stacked at all four widths and the portfolio and résumé fit without horizontal overflow. |
+| Keyboard path | Use Tab and Enter from a fresh page. Check the skip link, project path, alternate layout, résumé and profile links. | Tab showed visible focus. Enter on Skip to portfolio focused the main content. Tab and Enter reached the work section, team evidence and résumé. |
+| Project and evidence links | Open the creative record, Django app setup, tests, group spec and issue, analytics evidence, repository and portfolio issue. | The core sources and issues opened or were confirmed available through GitHub. The creative project links to a reproducible local app. The group links lead to a plan and review issue. |
+| Professional links | Open the résumé, GitHub and LinkedIn from the published portfolio. | The résumé and GitHub returned HTTP 200. LinkedIn's automated response prevented inspection of the signed-out profile. Its destination matches the established résumé link. |
+| Contribution and status | Compare the case wording with the creative record and the group spec. | Both identified contributions and stages are backed by the linked records. Bench & Bolt remains in planning with the work split, implementation and walkthrough pending. |
+| Source navigation | Check local page and stylesheet references, including fragment targets. | All 35 local references across the three HTML pages resolved. |
+
+**Pending peer check.** Ask a classmate to find both cases, explain who did what, open the résumé, and compare the two layouts. Put their observation, the response and any retry in the existing issue. [Portfolio issue #1](https://github.com/oa356/is218-class/issues/1)
+
 ## Review 2 portfolio checks
 
 November 19, 2026. These checks cover the source, the browser preview and the published draft. A human portfolio walkthrough and reviewer retry are pending.
