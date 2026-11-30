@@ -1,0 +1,15 @@
+<section class="search-results" aria-labelledby="results-heading">
+  <h3 id="results-heading">{{ label }}</h3>
+  {% if results %}
+    {% if label == 'Possible matches' %}
+      <p class="match-guidance">Check the name and location before bookmarking.</p>
+    {% endif %}
+    <ul class="resource-list">
+      {% for service in results %}{% include "finder/resource_row.html" %}{% endfor %}
+    </ul>
+  {% elif query.strip %}
+    <p class="empty-copy">No match. Try a shorter name or category.</p>
+  {% else %}
+    <p class="empty-copy">Enter a service name or category.</p>
+  {% endif %}
+</section>

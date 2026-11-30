@@ -1,4 +1,78 @@
-{% extends "base.html" %}{% block content %}<h1>Find a campus service</h1><p>Search the practice directory by service name or category. Locations are fictional.</p>
-<form method="get"><label for="q">Service or category</label><input id="q" name="q" value="{{ query }}" maxlength="100" placeholder="e.g. transit"><button>Search</button></form>
-{% if searched %}<section><h2>{{ label }}</h2>{% for service in results %}<article><h3>{{ service.name }}</h3><p>{{ service.category }} · {{ service.location }}</p><form method="post" action="{% url 'save' service.pk %}">{% csrf_token %}<button>Bookmark {{ service.name }}</button></form></article>{% empty %}<p>{% if query.strip %}No match. Try a shorter name or category.{% else %}Enter a service name or category.{% endif %}</p>{% endfor %}</section>{% endif %}
-<section><h2>Your bookmarks ({{ saved|length }})</h2><p>Signed in as {{ user.first_name|default:user.username }}.</p>{% for item in saved %}<article><h3>{{ item.service.name }}</h3><p>{{ item.service.category }} · {{ item.service.location }}</p></article>{% empty %}<p>No bookmarks yet. Search for a service to save your first one.</p>{% endfor %}</section>{% endblock %}
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+  <section class="finder-hero" aria-labelledby="finder-heading">
+    <div class="finder-hero-copy">
+      <h1 id="finder-heading">Find a campus service</h1>
+      <p>Look up a service, bookmark it, and find it again in your account. The services and locations in this practice directory are fictional.</p>
+      <a class="mobile-bookmarks-link" href="#bookmarks">Jump to bookmarks</a>
+    </div>
+    <div class="finder-hero-art"><img src="{% static 'finder/campus.webp' %}" alt=""></div>
+  </section>
+
+  <div class="finder-layout">
+    <section class="surface directory" aria-labelledby="directory-heading">
+      <div class="directory-header">
+        <h2 id="directory-heading">Resource directory</h2>
+        <nav class="view-switch" aria-label="Directory view">
+          <a href="{{ search_url }}"{% if view_mode == 'search' %} aria-current="true"{% endif %}>Search</a>
+          <a href="{{ categories_url }}"{% if view_mode == 'categories' %} aria-current="true"{% endif %}>Categories</a>
+        </nav>
+      </div>
+
+      {% if view_mode == 'search' %}
+        {% include "finder/search_form.html" %}
+        {% if searched %}{% include "finder/search_results.html" %}{% endif %}
+      {% else %}
+        {% if searched %}
+          <div class="filtered-catalog">
+            <p>Showing category groups for “{{ query }}”.</p>
+            <a href="{% url 'home' %}?view=categories">Show all categories</a>
+          </div>
+        {% endif %}
+        <div class="category-groups">
+          {% if searched and label == 'Possible matches' %}<p class="match-guidance">Possible matches. Check the name and location before bookmarking.</p>{% endif %}
+          {% for group in resource_groups %}
+            <section class="category-group" aria-labelledby="category-{{ forloop.counter }}">
+              <h3 id="category-{{ forloop.counter }}">{{ group.category }}</h3>
+              <ul class="resource-list">
+                {% for service in group.resources %}
+                  {% include "finder/resource_row.html" %}
+                {% endfor %}
+              </ul>
+            </section>
+          {% empty %}
+            <p class="empty-copy">No categories match. Try another service name or category.</p>
+          {% endfor %}
+        </div>
+        {% include "finder/search_form.html" %}
+      {% endif %}
+    </section>
+
+    <aside class="surface bookmarks" id="bookmarks" aria-labelledby="bookmarks-heading" tabindex="-1">
+      <div class="bookmarks-header">
+        <div class="section-icon" aria-hidden="true"><span class="bookmark-mark"></span></div>
+        <div class="bookmark-intro">
+          <h2 id="bookmarks-heading">Your bookmarks ({{ saved|length }})</h2>
+          <p>Signed in as {{ user.first_name|default:user.username }}.</p>
+        </div>
+      </div>
+      {% if saved %}
+        <ul class="saved-list" aria-label="Recent bookmarks">
+          {% for item in saved %}
+            <li class="saved-item">
+              <h3>{{ item.service.name }}</h3>
+              <p>{{ item.service.category }} · {{ item.service.location }}</p>
+              <time datetime="{{ item.saved|date:'c' }}">Saved {{ item.saved|date:'M j, Y' }}</time>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="bookmarks-empty">
+          <strong>No bookmarks yet.</strong>
+          <p>Find a service and choose Bookmark to keep it here for next time.</p>
+        </div>
+      {% endif %}
+    </aside>
+  </div>
+{% endblock %}

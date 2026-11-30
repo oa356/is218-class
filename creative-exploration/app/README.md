@@ -15,6 +15,12 @@ python manage.py test
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000/. Create a throwaway account and sign in. Search for `trasnit`, bookmark Transit Desk, then sign out and sign in again. Look for **Your bookmarks (1)**. A different account should start with an empty list.
+Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). The research site links to this local app setup.
 
-[Project record and results](../README.md#review-2--first-working-slice) · [Search strategies](finder/search.py) · [Automated checks](finder/tests.py)
+1. Create a throwaway account and sign in. Use sample credentials and the fictional service names.
+2. Search for `trasnit`. Under **Possible matches**, bookmark **Transit Desk** and look for the save confirmation.
+3. Sign out and sign in again. Find **Transit Desk** under **Your bookmarks (1)**. A different account starts with an empty list.
+4. Open **Categories** to find Transit Desk under **Transportation**. The same bookmark remains in your dashboard.
+5. Use **Display name** or **Password** in the navigation to update the account. Use the new password the next time you sign in.
+
+[Integrated Build and results](../README.md#integrated-build) · [Search strategies](finder/search.py) · [Automated checks](finder/tests.py)

@@ -1,5 +1,7 @@
 from django.contrib.auth import views as auth
 from django.urls import path, reverse_lazy
+from django.views.decorators.cache import never_cache
+
 from finder import views
 
 urlpatterns = [
@@ -9,6 +11,9 @@ urlpatterns = [
     path("logout/", auth.LogoutView.as_view(), name="logout"),
     path("save/<int:pk>/", views.save, name="save"),
     path("account/", views.account, name="account"),
-    path("password/", auth.PasswordChangeView.as_view(template_name="form.html", success_url=reverse_lazy("home"),
-                                                     extra_context={"heading": "Change password"}), name="password"),
+    path("password/", never_cache(auth.PasswordChangeView.as_view(
+        template_name="form.html",
+        success_url=reverse_lazy("home"),
+        extra_context={"heading": "Change password"},
+    )), name="password"),
 ]

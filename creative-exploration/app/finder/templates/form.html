@@ -1,2 +1,56 @@
-{% extends "base.html" %}{% block title %}{{ heading }} · Campus resource finder{% endblock %}
-{% block content %}<h1>{{ heading }}</h1><form method="post">{% csrf_token %}{{ form.as_div }}<button>{{ heading }}</button></form>{% endblock %}
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ heading }} · Campus Resource Finder{% endblock %}
+{% block content %}
+  {% if request.resolver_match.url_name == 'account' or request.resolver_match.url_name == 'password' %}
+    <section class="surface form-panel account-panel" aria-labelledby="form-heading">
+      <a class="back-link" href="{% url 'home' %}">← Back to finder</a>
+      <h1 id="form-heading">{{ heading }}</h1>
+      <p class="form-intro">
+        {% if heading == 'Edit display name' %}
+          This name appears next to your private bookmarks. Your sign-in username stays the same.
+        {% else %}
+          Enter your current password, then choose a new one.
+        {% endif %}
+      </p>
+      <form class="account-form" method="post">
+        {% csrf_token %}
+        {{ form.as_div }}
+        <button class="button button-primary" type="submit">{{ heading }}</button>
+      </form>
+    </section>
+  {% else %}
+    <div class="auth-layout">
+      <div class="auth-intro">
+        <div class="auth-intro-copy">
+          <p class="auth-headline">Get where you need to go.</p>
+          <p>Find a campus service and keep a private list of the places you want to find again.</p>
+        </div>
+        <div class="auth-intro-art"><img src="{% static 'finder/campus.webp' %}" alt=""></div>
+      </div>
+      <section class="surface form-panel auth-panel" aria-labelledby="form-heading">
+        <h1 id="form-heading">{{ heading }}</h1>
+        <p class="form-intro">
+          {% if heading == 'Create account' %}
+            Choose a username and password to start bookmarking.
+          {% else %}
+            Open your private campus bookmarks.
+          {% endif %}
+        </p>
+        <form class="account-form" method="post">
+          {% csrf_token %}
+          {{ form.as_div }}
+          {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+          <button class="button button-primary" type="submit">{{ heading }}</button>
+        </form>
+        <p class="account-link">
+          {% if heading == 'Create account' %}
+            Already have an account? <a href="{% url 'login' %}">Sign in</a>
+          {% else %}
+            First time here? <a href="{% url 'signup' %}">Create an account</a>
+          {% endif %}
+        </p>
+      </section>
+    </div>
+  {% endif %}
+{% endblock %}

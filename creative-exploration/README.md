@@ -2,6 +2,42 @@
 
 [Published programming research](https://is218-directory-search-exploration.akindemuyi18.chatgpt.site) · [Site source](dist/index.html) · [Repository](https://github.com/oa356/is218-class) · [Portfolio Plan site](https://is218-ai-career-research.akindemuyi18.chatgpt.site) · [Portfolio record](../career-research/README.md)
 
+## Integrated Build
+
+**Review 3 · November 30, 2026.** [Published Integrated Build](https://is218-directory-search-exploration.akindemuyi18.chatgpt.site/#integrated-build) · [Run the Django app locally](app/) · [Repository](https://github.com/oa356/is218-class/tree/main/creative-exploration) · [Automated checks](app/finder/tests.py) · [Peer issue #2](https://github.com/oa356/is218-class/issues/2) · [Career research site](https://is218-ai-career-research.akindemuyi18.chatgpt.site/).
+
+Create a throwaway account, sign in, search for `trasnit`, and bookmark **Transit Desk**. The app confirms the save. Sign out and sign in again to find it under **Your bookmarks (1)**. The dashboard shows the count and recent saves. Use **Display name** or **Password** to maintain the account. Password changes require the current password.
+
+**How the parts connect.** Django authenticates the user, validates the submitted service ID and takes the bookmark owner from the session. SQLite stores a timestamped row with a unique owner and service pair. The dashboard reads the signed-in owner's rows, newest first. The same pair on a repeated request returns the existing bookmark. Django's password change flow keeps the current session active and invalidates other sessions for that account.
+
+| Required check | Observed result on the integrated build |
+| --- | --- |
+| Wrong password | The sign-in form returned a credentials error and the private dashboard redirected to sign-in. |
+| Second user | A second account started with zero bookmarks. Submitting another user's ID with the save still made the signed-in account the owner. Each user could save the same service independently. |
+| Expired session | The check set the database session's expiry to a past date and reused the old cookie. The dashboard and save redirected to sign-in. A fresh login recovered the original bookmark. |
+| Repeated save | Two posts for the same user and service returned to the dashboard. The second response confirmed the existing save. SQLite and the dashboard both showed one bookmark. |
+
+**Verification.** From [the application directory](app/), run `python manage.py test` after installing the pinned requirements and setting `DJANGO_SECRET_KEY`. All eight tests passed on Django 5.2.19 and Python 3.12. The suite also checked logout, account changes, password-session revocation and a save visible in both layouts. A separate HTTP walkthrough used two independent cookie jars and a fresh SQLite file. After stopping and starting Django, the new password still worked and the saved name and bookmark reappeared.
+
+### Presentation and design choice
+
+| Presentation | Entry point | Tradeoff |
+| --- | --- | --- |
+| **Search first** (default) | The service query is the first control. A commuter can type a name or category. | Gets directly to the likely task if a student remembers part of a name. |
+| **Browse by category** | Grouped resource cards are the main entry point. The same search is also available. | Supports exploration at the cost of more scanning for someone with a specific destination. |
+
+Both presentations use the same five services, search algorithm, sign-in, save action and private dashboard. Search first is the provisional choice for a commuter who already has a task in mind. Desktop and mobile Chromium checks confirmed that Search and Categories both led to Transit Desk, both save messages appeared, and the bookmark returned after signing back in. A classmate's preference is still pending.
+
+### AI and pattern experiment
+
+Codex proposed and implemented the Python typo fallback, helped build the two presentations, and ran verification. The original trial called for all four literal queries to keep their order, at least four of five typo queries to put the intended service in the top three, and at most one of three unrelated queries to produce suggestions. On the fixed 12-query fixture, literal-only search recovered **0/5** typos. The selected fallback recovered **5/5** in the top three, preserved **4/4** literal result lists and suggested nothing for **3/3** unrelated inputs. The fixture has five fictional services. The next check is to collect ambiguous queries and close service-name pairs from a commuter and score the rankings against expected answers before adjusting the threshold.
+
+The conditional and ordered strategies produced the same result and label on **12/12** cases. Keeping the named literal and suggestion steps makes each easy to replace independently. The cost is an extra loop to trace. The interface labels fuzzy results **Possible matches** and leaves the save decision to the user. The earlier [review issue](https://github.com/oa356/is218-class/issues/2) contains a Codex walkthrough that requested clearer save feedback. Review 3 adds the confirmation and checks both first and repeated saves.
+
+### In-class partner task
+
+With a throwaway account, find Transit Desk in each presentation and use its bookmark button. Read the first-save and already-bookmarked messages. Sign out and back in, then show the saved service in the private dashboard. Ask which layout made the first action clearer and where the reviewer hesitated. The specific walkthrough, decision and repeat check are **pending**. Record them in [issue #2](https://github.com/oa356/is218-class/issues/2) and swap roles in class.
+
 ## Review 2 · First working slice
 
 [Runnable Django app](app/) · [Rule and account checks](app/finder/tests.py) · [Research site](https://is218-directory-search-exploration.akindemuyi18.chatgpt.site/#review-2) · [Peer issue #2](https://github.com/oa356/is218-class/issues/2)

@@ -1,0 +1,13 @@
+<li class="resource-row">
+  <div class="resource-details">
+    <strong>{{ service.name }}</strong>
+    {% if view_mode == 'search' %}<span class="category-label">{{ service.category }}</span>{% endif %}
+    <p>{{ service.location }}</p>
+  </div>
+  <form method="post" action="{% url 'save' service.pk %}">
+    {% csrf_token %}
+    <input type="hidden" name="view" value="{{ view_mode }}">
+    {% if searched %}<input type="hidden" name="q" value="{{ query }}">{% endif %}
+    <button class="button button-bookmark" type="submit" aria-label="Bookmark {{ service.name }}">Bookmark</button>
+  </form>
+</li>

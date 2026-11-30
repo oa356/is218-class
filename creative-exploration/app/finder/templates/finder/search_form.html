@@ -1,0 +1,8 @@
+<form class="directory-search" action="{% url 'home' %}" method="get">
+  <input type="hidden" name="view" value="{{ view_mode }}">
+  <label for="q">Service or category</label>
+  <div class="search-entry">
+    <input id="q" type="search" name="q" value="{{ query }}" maxlength="100" placeholder="e.g. transit" autocomplete="off">
+    <button class="button button-primary" type="submit">Search</button>
+  </div>
+</form>

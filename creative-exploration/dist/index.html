@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An IS218 Creative Project plan for a campus resource finder, with a tested search baseline and a proposed typo-tolerance experiment.">
-  <title>Finding a name · IS218 Creative Project Plan</title>
+  <meta name="description" content="IS218 research and build evidence for Campus Resource Finder, from typo-tolerant search to private bookmarks.">
+  <title>Finding a name · IS218 Creative Project</title>
   <style>
     :root { color-scheme: light; font-family: "Instrument Sans", "Segoe UI", sans-serif; color: #17252d; background: #f4f5ee; }
     * { box-sizing: border-box; }
@@ -53,9 +53,24 @@
     input, button { font: inherit; min-height: 2.7rem; padding: .45rem .7rem; border: 1px solid #546b60; border-radius: .25rem; }
     input { flex: 1 1 12rem; min-width: 0; color: inherit; background: #fff; }
     button { background: #1c4b3e; color: #fff; cursor: pointer; }
+    .review { display: block; margin-block: 1rem 0; padding: clamp(1.15rem, 4vw, 2.65rem); background: #e9f0de; border: 1px solid #a1b299; border-top: .35rem solid #245644; border-radius: .35rem; }
+    .review-header { display: grid; gap: .65rem; margin-bottom: 1.35rem; }
+    .review-header h2 { font-size: clamp(2.15rem, 5vw, 3.75rem); }
+    .review-header p:last-child { max-width: 49rem; }
+    .review-status { color: #315b47; font: 600 .78rem/1.35 "IBM Plex Mono", Consolas, monospace; letter-spacing: .045em; text-transform: uppercase; }
+    .review-links { gap: .55rem; margin-bottom: 1.45rem; }
+    .review-links a { display: inline-block; padding: .55rem .85rem; border: 1px solid #8ca48e; border-radius: .25rem; background: #f9fbf5; font-weight: 650; }
+    .review-links .primary { color: #fff; background: #1c4b3e; border-color: #1c4b3e; }
+    .review-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+    .review-grid .panel { min-width: 0; }
+    .review-grid .wide { grid-column: 1 / -1; }
+    .checks-table th[scope="row"] { width: 28%; }
+    .checks-table td:last-child { width: 5rem; color: #205040; font-weight: 650; }
+    .review .checks-table { margin-top: .6rem; }
+    .review .panel > p:last-child { margin-bottom: 0; }
     footer { padding-block: 0 2.5rem; }
     @media (max-width: 42rem) {
-      section, .options, .flow { grid-template-columns: 1fr; }
+      section, .options, .flow, .review-grid { grid-template-columns: 1fr; }
       .flow li + li::before { content: "↓"; top: -1.23rem; left: 1rem; }
     }
   </style>
@@ -64,8 +79,9 @@
   <a class="skip" href="#main">Skip to research</a>
   <header>
     <div class="wrap bar">
-      <span class="course">IS218 · Creative Project Plan</span>
+      <span class="course">IS218 · Creative Project</span>
       <nav aria-label="Research sections">
+        <a href="#integrated-build">Integrated Build</a>
         <a href="#concepts">Concepts</a>
         <a href="#journey">Stories</a>
         <a href="#architecture">Architecture</a>
@@ -80,6 +96,55 @@
     </div>
   </header>
   <main id="main" class="wrap">
+    <section id="integrated-build" class="review" aria-labelledby="integrated-heading">
+      <div class="review-header">
+        <p class="review-status">Review 3 · November 30, 2026</p>
+        <h2 id="integrated-heading">Integrated Build</h2>
+        <p><strong>Campus Resource Finder</strong> helps a commuter find a campus service and keep it for later. Sign in with a throwaway account, search for <code>trasnit</code>, bookmark Transit Desk, then sign out and sign back in to reopen it under <strong>Your bookmarks</strong>.</p>
+      </div>
+      <nav class="review-links" aria-label="Integrated Build evidence">
+        <a class="primary" href="https://github.com/oa356/is218-class/tree/main/creative-exploration/app#campus-resource-finder">Run the Django app</a>
+        <a href="https://github.com/oa356/is218-class/tree/main/creative-exploration">Repository</a>
+        <a href="https://github.com/oa356/is218-class/blob/main/creative-exploration/app/finder/tests.py">Automated tests</a>
+        <a href="https://github.com/oa356/is218-class/issues/2">Peer issue</a>
+        <a href="https://is218-ai-career-research.akindemuyi18.chatgpt.site/">Career research</a>
+      </nav>
+      <div class="review-grid">
+        <article class="panel">
+          <h3>How the bookmark comes back</h3>
+          <p>Django authenticates the user and checks the session on the bookmark request. It validates the service ID and takes the owner from the session. SQLite stores the owner, service and save time. The dashboard queries only that owner's rows. A unique owner and service pair lets the app confirm a repeated save without adding a second row.</p>
+          <p>The display-name form updates the signed-in account. A password change requires the current password, keeps the current session active and invalidates other sessions.</p>
+        </article>
+        <article class="panel">
+          <h3>Search first or browse first</h3>
+          <p>The default starts with search for a commuter who remembers part of a service name. The <strong>Categories</strong> layout brings the grouped catalog forward for someone who is exploring. Both offer the same search, services, save action and private dashboard.</p>
+          <p>A local Chromium walkthrough confirmed the typo result and both save messages. Which layout makes the first action clearer for a classmate is still pending. <a href="https://github.com/oa356/is218-class/blob/main/creative-exploration/README.md#integrated-build">Design and verification record</a></p>
+        </article>
+        <article class="panel wide">
+          <h3>Checks run</h3>
+          <table class="checks-table" aria-label="Observed results from the integrated application">
+            <thead><tr><th scope="col">Scenario</th><th scope="col">Observed result</th><th scope="col">Result</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Wrong password</th><td>Django returned a sign-in error. A protected dashboard request still redirected to sign-in.</td><td>Pass</td></tr>
+              <tr><th scope="row">Second account</th><td>The second account could see its own dashboard only. Supplying the first user's ID did not change who owned a save.</td><td>Pass</td></tr>
+              <tr><th scope="row">Expired session</th><td>A browser cookie with an expired server session could neither open the dashboard nor save. A new sign-in recovered the saved bookmark.</td><td>Pass</td></tr>
+              <tr><th scope="row">Repeated save</th><td>The same save was submitted twice. The second response said the service was already bookmarked and the count stayed at one.</td><td>Pass</td></tr>
+            </tbody>
+          </table>
+          <p>Eight Django tests passed. In a separate HTTP walkthrough, the updated account and the same bookmark persisted after restarting Django. The five resources and all test accounts are synthetic. <a href="https://github.com/oa356/is218-class/blob/main/creative-exploration/README.md#integrated-build">Reproduce the checks</a></p>
+        </article>
+        <article class="panel">
+          <h3>AI and search experiment</h3>
+          <p>Codex proposed a Python typo fallback and helped implement and test it. On the same 12 preset queries, literal-only search recovered 0 of 5 typos. The fallback recovered 5 of 5 in the top three, kept all 4 literal results in order and suggested nothing for all 3 unrelated inputs.</p>
+          <p>The conditional and ordered strategy functions agreed on all 12 queries. Keep the named strategies so the fallback can be replaced independently. The extra loop means there is one more step to trace.</p>
+        </article>
+        <article class="panel">
+          <h3>Next classmate check</h3>
+          <p>In both layouts, find and bookmark Transit Desk. Look for the first-save and already-bookmarked messages. Sign out and back in and locate the bookmark. Ask which layout made the first click clearer.</p>
+          <p><strong>Pending.</strong> Record the classmate's exact observation in the peer issue, along with the resulting decision and a repeat check. The five-service fixture leaves similar real campus names and ambiguous queries for further testing.</p>
+        </article>
+      </div>
+    </section>
 <section id="review-2" aria-labelledby="slice-heading"><h2 id="slice-heading">First working slice</h2><div class="copy"><p><strong>November 18, 2026.</strong> The local campus resource finder now supports sign-up, sign-in, search, private bookmarks and account changes. Search for <code>trasnit</code> to find Transit Desk among the possible matches.</p><p>Six Django tests passed. On five fictional services, both search structures returned the same answers for 12 queries. All four literal queries kept their order, all five typos found the intended entry in the first three suggestions, and all three unrelated queries returned no suggestions. A new process and session recovered the saved bookmark. Browser and classmate walkthroughs are pending.</p><p><a href="https://github.com/oa356/is218-class/tree/main/creative-exploration/app">Run the app</a> · <a href="https://github.com/oa356/is218-class/blob/main/creative-exploration/README.md#review-2--first-working-slice">Project record and design decision</a> · <a href="https://github.com/oa356/is218-class/blob/main/creative-exploration/app/finder/tests.py">Checks</a> · <a href="https://github.com/oa356/is218-class/issues/2">Peer task</a></p></div></section>
     <section id="scope" aria-labelledby="scope-heading">
       <h2 id="scope-heading">Audience and scope</h2>
