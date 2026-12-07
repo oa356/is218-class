@@ -16,7 +16,7 @@ Codex checked the actual Sites checkout containing the updated portfolio. These 
 
 The source check used Python's HTML parser to collect IDs and local references, checked files and fragment targets, and compared the protected sections/files with Git `HEAD`. It did not publish the Site or inspect rendered geometry.
 
-## Current publication and browser checks
+## Pre-publication browser checklist (historical)
 
 The publishing agent will append the actual results here after publication. Do not mark these passed from the source checks alone.
 
@@ -38,3 +38,16 @@ No human response, endorsement, hesitation, elapsed time or successful retry is 
 - **Group app:** The owner reviews/merges [PR #2](https://github.com/ab2855/IS218_GroupCustomer/pull/2); teammates personally cross-review the assigned work. Record the classmate's actual entry/find attempt, approximate seconds, decision and any retry in [repair queue issue #1](https://github.com/ab2855/IS218_GroupCustomer/issues/1). Live browser, phone and keyboard app checks remain pending.
 
 Earlier observations remain in [checks.md](checks.md). They are historical evidence and do not establish that this publication has passed the current browser checks.
+
+## Observed published-browser results — December 7, 2026
+
+These results supersede the pending pre-publication checklist above. They were obtained by Codex operating Chrome, not by a human classmate.
+
+- The published portfolio exposed all three direct article anchors and the Improve and Hand Off checkpoint. The grid and notebook layout controls selected the intended layout and both showed the same four case IDs.
+- Both layouts fit at 320 and 390 CSS pixels without horizontal overflow: document widths were 305 and 375 pixels respectively. The résumé also measured 305 pixels within a 320-pixel viewport. A 430-pixel check was not repeated.
+- Tab moved from the Finder project link to Bench & Bolt; Shift+Tab returned. A solid visible focus outline was observed. Enter activated the creative article, the portfolio case study and the résumé link. Profile keyboard activation was not separately repeated.
+- The résumé opened and retained the established GitHub and LinkedIn destinations. Its outdated group-project summary was subsequently refreshed using the verified PR facts. LinkedIn signed-out access and physical printing were not tested.
+- App sources, test files, issue records and CI evidence were verified through connected GitHub tools. Every external URL was not individually opened in Chrome.
+- The creative public Review 4 anchor loaded. At 390 pixels its document width was 375 pixels, with no horizontal overflow. Enter-searching Chen returned Avery Chen; Jodran returned No match found, as expected for the literal baseline.
+
+The public-page checks do not establish the authenticated Django or Flask browser journeys. Their live human walkthroughs, classmate feedback/change/retry, teammate cross-review and group PR owner review/merge remain pending. Text-only updates record these observations while preserving the existing CSS and article anchors.
