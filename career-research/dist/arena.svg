@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1100" fill="none">
+  <defs>
+    <linearGradient id="night" x1="900" y1="0" x2="900" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#080d18"/><stop offset=".59" stop-color="#111c2d"/><stop offset="1" stop-color="#080d18"/></linearGradient>
+    <radialGradient id="haze" cx="0" cy="0" r="1" gradientTransform="translate(900 550) scale(900 550)" gradientUnits="userSpaceOnUse"><stop stop-color="#163047" stop-opacity=".26"/><stop offset="1" stop-color="#080d18" stop-opacity="0"/></radialGradient>
+    <linearGradient id="coolbeam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b6e6ff" stop-opacity=".15"/><stop offset="1" stop-color="#80b9df" stop-opacity="0"/></linearGradient>
+    <linearGradient id="warmbeam" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ff713d" stop-opacity=".16"/><stop offset="1" stop-color="#ff713d" stop-opacity="0"/></linearGradient>
+    <linearGradient id="bowl" x1="900" y1="470" x2="900" y2="960" gradientUnits="userSpaceOnUse"><stop stop-color="#23354a"/><stop offset=".5" stop-color="#142336"/><stop offset="1" stop-color="#080e1b"/></linearGradient>
+    <linearGradient id="wood" x1="900" y1="780" x2="900" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#8d4f31" stop-opacity=".27"/><stop offset="1" stop-color="#522f25" stop-opacity=".7"/></linearGradient>
+    <linearGradient id="key" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e76b36" stop-opacity=".18"/><stop offset="1" stop-color="#ff713d" stop-opacity=".04"/></linearGradient>
+    <linearGradient id="bottomfade" x1="900" y1="960" x2="900" y2="1100" gradientUnits="userSpaceOnUse"><stop stop-color="#080d18" stop-opacity="0"/><stop offset="1" stop-color="#080d18"/></linearGradient>
+    <linearGradient id="edgefade" x1="0" y1="0" x2="1800" y2="0" gradientUnits="userSpaceOnUse"><stop stop-color="#080d18"/><stop offset=".17" stop-color="#080d18" stop-opacity="0"/><stop offset=".83" stop-color="#080d18" stop-opacity="0"/><stop offset="1" stop-color="#080d18"/></linearGradient>
+    <pattern id="seat" width="30" height="21" patternUnits="userSpaceOnUse"><path d="M5 8h17v7H5z" fill="#344861" fill-opacity=".5"/><path d="M5 8V5h17v3" stroke="#55647a" stroke-opacity=".43" stroke-width="2"/><path d="M10 18h7" stroke="#344861" stroke-opacity=".4"/></pattern>
+    <pattern id="woodgrain" width="160" height="46" patternUnits="userSpaceOnUse"><path d="M0 0h160M0 46h160M38 0v46M118 0v46" stroke="#d49462" stroke-opacity=".09"/><path d="M0 14h65m10 0h85M25 34h98" stroke="#e8b487" stroke-opacity=".035"/></pattern>
+    <mask id="tiers"><path d="M-100 500C300 330 1500 330 1900 500V900C1500 735 300 735-100 900Z" fill="white"/><path d="M305 495 465 820M615 450l80 300M1185 450l-80 300M1495 495l-160 325" stroke="black" stroke-width="24"/></mask>
+    <clipPath id="courtclip"><path d="M420 792h960l343 308H77Z"/></clipPath>
+  </defs>
+  <path fill="url(#night)" d="M0 0h1800v1100H0z"/>
+  <path fill="url(#haze)" d="M0 0h1800v1100H0z"/>
+  <!-- An elliptical roof lattice and narrow banks of stadium lights. -->
+  <g stroke="#33445c" stroke-opacity=".48">
+    <path d="M-100 80C410-100 1390-100 1900 80M-80 160C420-20 1380-20 1880 160M-50 240C440 60 1360 60 1850 240" stroke-width="3"/>
+    <path d="M-20 0 380 270M230 0 570 235M570 0 760 210M900 0v205M1230 0l-190 210M1570 0l-340 235M1820 0l-400 270" stroke-width="3"/>
+    <path d="M0 115 180 94 150 176 330 138 316 222M460 15 560 127 625 0 710 106M1090 106 1175 0 1240 127 1340 15M1484 222 1470 138 1650 176 1620 94 1800 115" stroke-width="1.5"/>
+  </g>
+  <g opacity=".72">
+    <path d="m239 193-70 640 428-100-325-542Z" fill="url(#coolbeam)"/>
+    <path d="m1561 193 70 640-428-100 325-542Z" fill="url(#coolbeam)"/>
+    <path d="m503 117-180 625 492-40-282-578Z" fill="url(#warmbeam)"/>
+    <path d="m1297 117 180 625-492-40 282-578Z" fill="url(#warmbeam)"/>
+  </g>
+  <g fill="#1e2b3c" stroke="#4c5a6e" stroke-width="2">
+    <path d="m190 172 95-14 8 34-95 14Z"/><path d="m1507 192 8-34 95 14-8 34Z"/>
+    <path d="m449 109 94-8 4 32-94 8Z"/><path d="m1253 133 4-32 94 8-4 32Z"/>
+  </g>
+  <g fill="#c7e3ee" opacity=".8">
+    <path d="m202 181 15-2 2 9-15 2Zm22-3 15-2 2 9-15 2Zm22-3 15-2 2 9-15 2Zm22-3 15-2 2 9-15 2Z"/>
+    <path d="m1517 175 15 2-2 9-15-2Zm22 3 15 2-2 9-15-2Zm22 3 15 2-2 9-15-2Zm22 3 15 2-2 9-15-2Z"/>
+  </g>
+  <g fill="#ff995f" opacity=".8"><path d="m460 117 14-1 1 8-14 1Zm22-2 14-1 1 8-14 1Zm22-2 14-1 1 8-14 1Zm22-2 9-1 1 8-9 1Z"/><path d="m1265 111 14 1-1 8-14-1Zm22 2 14 1-1 8-14-1Zm22 2 14 1-1 8-14-1Zm22 2 9 1-1 8-9-1Z"/></g>
+  <!-- Curved seating bowl stays low, leaving room for the foreground jumbotron. -->
+  <path d="M-100 500C300 330 1500 330 1900 500V930C1500 735 300 735-100 930Z" fill="url(#bowl)" opacity=".8"/>
+  <path d="M-100 500C300 330 1500 330 1900 500V930C1500 735 300 735-100 930Z" fill="url(#seat)" mask="url(#tiers)" opacity=".7"/>
+  <g stroke="#73839a" stroke-opacity=".13" stroke-width="2">
+    <path d="M-80 539C320 375 1480 375 1880 539M-80 582C320 418 1480 418 1880 582M-80 625C320 461 1480 461 1880 625M-80 668C320 504 1480 504 1880 668M-80 711C320 547 1480 547 1880 711M-80 754C320 590 1480 590 1880 754M-80 797C320 633 1480 633 1880 797M-80 840C320 676 1480 676 1880 840"/>
+  </g>
+  <path d="M-100 637C310 468 1490 468 1900 637" stroke="#080d18" stroke-width="28"/>
+  <path d="M-100 630C310 461 1490 461 1900 630" stroke="#ff713d" stroke-opacity=".38" stroke-width="3"/>
+  <path d="M-100 637C310 468 1490 468 1900 637" stroke="#ff713d" stroke-opacity=".08" stroke-width="12"/>
+  <path d="M-100 791C310 622 1490 622 1900 791" stroke="#0b1320" stroke-width="20"/>
+  <path d="M-100 785C310 616 1490 616 1900 785" stroke="#9ac3df" stroke-opacity=".14" stroke-width="2"/>
+  <!-- Architectural highlights at the entrances and stair aisles. -->
+  <g fill="#0a101c" stroke="#3a4a60" stroke-opacity=".5"><path d="m56 673 67-25v67l-67 25Z"/><path d="m1677 648 67 25v67l-67-25Z"/><path d="m294 594 62-14v53l-62 14Z"/><path d="m1444 580 62 14v53l-62-14Z"/></g>
+  <g fill="#e2965f" opacity=".4"><path d="m63 677 2-1v52l-2 1Zm1674-2 2 1v52l-2-1ZM299 597l2-1v40l-2 1Zm1198-1 2 1v40l-2-1Z"/></g>
+  <!-- A broad wooden floor with court geometry in perspective. -->
+  <ellipse cx="900" cy="947" rx="827" ry="183" fill="#00050d" fill-opacity=".42"/>
+  <path d="M420 792h960l343 308H77Z" fill="url(#wood)"/>
+  <g clip-path="url(#courtclip)">
+    <path d="M0 780h1800v320H0Z" fill="url(#woodgrain)"/>
+    <path d="M470 814h860l278 252H192Z" stroke="#e3b794" stroke-opacity=".38" stroke-width="2"/>
+    <path d="M900 814v252" stroke="#e3b794" stroke-opacity=".35" stroke-width="2"/>
+    <ellipse cx="900" cy="923" rx="126" ry="50" stroke="#ff995f" stroke-opacity=".5" stroke-width="2"/>
+    <ellipse cx="900" cy="923" rx="42" ry="17" stroke="#ff995f" stroke-opacity=".28" stroke-width="1.5"/>
+    <path d="M420 861h193l-80 124H284Z" fill="url(#key)" stroke="#d1a083" stroke-opacity=".34" stroke-width="2"/>
+    <path d="M1380 861h-193l80 124h249Z" fill="url(#key)" stroke="#d1a083" stroke-opacity=".34" stroke-width="2"/>
+    <path d="M613 861c124 10 101 95-80 124M1187 861c-124 10-101 95 80 124" stroke="#d1a083" stroke-opacity=".32" stroke-width="2"/>
+    <path d="M477 814c380 30 377 205-192 252M1323 814c-380 30-377 205 192 252" stroke="#d1a083" stroke-opacity=".23" stroke-width="2"/>
+    <path d="m370 900 49 1m1011 0 49-1" stroke="#ff995f" stroke-opacity=".58" stroke-width="3"/>
+    <path d="m386 872-32 57m1060-57 32 57" stroke="#8197ae" stroke-opacity=".38" stroke-width="2"/>
+    <ellipse cx="394" cy="912" rx="12" ry="5" stroke="#ff713d" stroke-opacity=".65" stroke-width="2"/>
+    <ellipse cx="1406" cy="912" rx="12" ry="5" stroke="#ff713d" stroke-opacity=".65" stroke-width="2"/>
+    <path d="M412 795h976" stroke="#ff713d" stroke-opacity=".25" stroke-width="4"/>
+  </g>
+  <path d="M0 0h1800v1100H0Z" fill="url(#edgefade)"/>
+  <path d="M0 960h1800v140H0Z" fill="url(#bottomfade)"/>
+</svg>

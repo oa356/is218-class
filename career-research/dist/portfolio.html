@@ -3,65 +3,87 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Projects and r�sum� of Olumuyiwa Akinde, a Business and Information Systems student at NJIT.">
-  <title>Olu Akinde � Project portfolio</title>
+  <meta name="description" content="Projects and résumé of Olumuyiwa Akinde, a Business and Information Systems student at NJIT.">
+  <title>Olu Akinde · Project portfolio</title>
   <script>
     const layout = new URLSearchParams(location.search).get("layout");
     document.documentElement.dataset.layout = layout === "notebook" ? "notebook" : "grid";
   </script>
   <link rel="stylesheet" href="portfolio.css">
 </head>
-<body>
+<body class="arena-page">
   <a class="skip" href="#main">Skip to portfolio</a>
   <header class="masthead">
     <div class="wrap mast-inner">
-      <a class="wordmark" href="#main"><span aria-hidden="true" class="monogram">oa</span> Olu Akinde</a>
+      <a class="wordmark" href="#main"><span aria-hidden="true" class="monogram">OA</span> Olu Akinde</a>
       <nav aria-label="Portfolio navigation">
         <a href="#work">Work</a>
-        <a href="resume.html">R�sum�</a>
+        <a href="index.html">Career research</a>
+        <a href="resume.html">Résumé</a>
         <a href="https://github.com/oa356">GitHub profile</a>
         <a href="https://www.linkedin.com/in/olumuyiwa-akinde-4950a9322">LinkedIn profile</a>
       </nav>
     </div>
   </header>
-  <main id="main" class="wrap" tabindex="-1">
+  <main id="main" tabindex="-1">
+    <section class="arena-hero" aria-labelledby="name">
+      <div class="arena-scene" aria-hidden="true"><div class="spotlight spotlight-a"></div><div class="spotlight spotlight-b"></div></div>
+      <div class="arena-heading wrap"><span>Olu Akinde · Portfolio</span><span class="season-label">NJIT / Class projects / 2026</span></div>
+      <div class="arena-stage wrap">
+        <div class="intro-copy">
+          <p class="eyebrow">Welcome to my home court</p>
+          <h1 id="name">OLU<span>AKINDE<span class="name-period">.</span></span></h1>
+          <p class="lede">Business &amp; Information Systems student at NJIT. Exploring analytics and technology delivery through working projects.</p>
+          <p class="opportunity">Looking for a summer 2027 internship.</p>
+          <div class="actions"><a class="button primary" href="#work">Explore my work</a><a class="button secondary" href="resume.html">View résumé</a></div>
+          <div class="intro-details"><span>Analytics</span><span>Web applications</span><span>Customer workflows</span></div>
+        </div>
+        <div class="jumbotron-area">
+          <div class="suspension" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <section class="jumbotron" aria-roledescription="carousel" aria-label="Featured projects">
+            <div class="board-cap"><span class="board-logo">OA</span><span>PROJECT REEL</span><span class="board-count"><b id="board-current">01</b> / 04</span></div>
+            <div class="screen-frame">
+              <div class="project-screen is-current" id="screen-finder" data-project="finder" role="group" aria-roledescription="slide" aria-label="1 of 4 Campus Resource Finder">
+                <div class="screen-copy"><p class="screen-tag">Individual application</p><h2>Campus<br>Resource Finder</h2><p class="screen-description">Find a campus service. Save it. Pick up where you left off.</p><div class="screen-stat"><strong>08</strong><span>automated tests<br>Local Django app</span></div><a class="screen-link" href="#finder">View project</a></div>
+                <div class="project-visual finder-visual" aria-hidden="true"><div class="mock-window"><div class="mock-header"><span class="mock-icon">F</span> Campus Finder<i></i></div><div class="mock-search">trasnit<span>SEARCH</span></div><p class="mock-label">POSSIBLE MATCHES</p><div class="mock-service"><div class="service-icon">T</div><div><b>Transit Desk</b><span>Transportation</span></div><span class="bookmark-icon"></span></div><div class="mock-service secondary-service"><div class="service-icon">W</div><div><b>Your bookmarks</b><span>Private to your account</span></div></div><div class="mock-saved"><span class="tiny-check">✓</span> Your bookmarks stay with you.</div></div><div class="visual-orbit"></div></div>
+              </div>
+              <div class="project-screen" id="screen-bench" data-project="bench-bolt" hidden inert role="group" aria-roledescription="slide" aria-label="2 of 4 Bench and Bolt">
+                <div class="screen-copy"><p class="screen-tag">Group customer studio</p><h2>Bench<br>&amp; Bolt</h2><p class="screen-description">A bike repair request, from first inquiry to the next step.</p><div class="screen-stat"><strong>16</strong><span>earlier staff tests<br>Python + SQLite</span></div><div class="screen-links"><a class="screen-link" href="#bench-bolt">View project</a><a class="screen-link muted-link" href="https://ab2855.github.io/IS218-Portfolio/bench-and-bolt/">Open demo</a></div></div>
+                <div class="project-visual bench-visual" aria-hidden="true"><div class="repair-ticket"><div class="ticket-top"><b>B&amp;B</b><span>REPAIR DESK</span></div><div class="ticket-perforation"></div><p class="mock-label">FICTIONAL SAMPLE REQUEST</p><h3>Rider Demo</h3><div class="ticket-row"><span>Bike type</span><b>City</b></div><div class="ticket-row"><span>Repair</span><b>Loose chain</b></div><div class="ticket-row"><span>Requested day</span><b>Friday</b></div><div class="ticket-status">Pending review</div><span class="ticket-bars"></span></div><div class="visual-orbit"></div></div>
+              </div>
+              <div class="project-screen" id="screen-portfolio" data-project="portfolio-case-study" hidden inert role="group" aria-roledescription="slide" aria-label="3 of 4 Portfolio design">
+                <div class="screen-copy"><p class="screen-tag">Portfolio design</p><h2>The work.<br>The evidence.</h2><p class="screen-description">A clear path from a project story to code, checks, and contribution.</p><div class="screen-stat"><strong>02</strong><span>project layouts<br>One body of work</span></div><a class="screen-link" href="#portfolio-case-study">View project</a></div>
+                <div class="project-visual portfolio-visual" aria-hidden="true"><div class="mini-portfolio"><div class="mini-nav">OA<span>WORK / RÉSUMÉ</span></div><div class="mini-heading">OLU<br>AKINDE<span>.</span></div><div class="mini-projects"><i></i><i></i><i></i><i></i></div><div class="mini-line"></div><p>PROBLEM / DECISION / CHECK</p></div><div class="visual-orbit"></div></div>
+              </div>
+              <div class="project-screen" id="screen-maintenance" data-project="maintenance" hidden inert role="group" aria-roledescription="slide" aria-label="4 of 4 Residence Hall Maintenance">
+                <div class="screen-copy"><p class="screen-tag">Operations analytics</p><h2>Making sense<br>of the queue.</h2><p class="screen-description">Python, SQL, and Excel reveal where maintenance requests wait.</p><div class="screen-stat"><strong>3,199</strong><span>cleaned requests<br>Synthetic dataset</span></div><a class="screen-link" href="#maintenance">View project</a></div>
+                <div class="project-visual analytics-visual" aria-hidden="true"><div class="analytics-panel"><span class="mock-label">REQUESTS BY CATEGORY</span><div class="chart-bars"><div><span>Plumbing</span><i style="--bar:96.6%"></i><b>676</b></div><div><span>HVAC</span><i style="--bar:72.6%"></i><b>508</b></div><div><span>Furniture</span><i style="--bar:65.3%"></i><b>457</b></div><div><span>Electrical</span><i style="--bar:61.3%"></i><b>429</b></div></div><div class="chart-bottom"><strong>5.58 h</strong><span>average time to assignment</span></div></div><div class="visual-orbit"></div></div>
+              </div>
+              <div class="screen-grid" aria-hidden="true"></div>
+            </div>
+            <div class="board-ribbon"><span>OLU AKINDE</span><span>BUSINESS + INFORMATION SYSTEMS</span><span>OLU AKINDE</span></div>
+            <div class="board-base"><span>SELECTED WORK</span><div class="reel-progress" aria-hidden="true"><i></i></div><span>NJIT</span></div>
+          </section>
+          <div class="reel-controls" aria-label="Project reel controls"><div class="project-selectors"><button type="button" data-slide="0" aria-label="Show Campus Resource Finder" aria-pressed="true">01</button><button type="button" data-slide="1" aria-label="Show Bench and Bolt" aria-pressed="false">02</button><button type="button" data-slide="2" aria-label="Show portfolio design" aria-pressed="false">03</button><button type="button" data-slide="3" aria-label="Show maintenance analysis" aria-pressed="false">04</button></div><div class="playback-controls"><button type="button" id="reel-prev">Previous</button><button type="button" id="reel-play" aria-label="Pause project rotation">Pause</button><button type="button" id="reel-next">Next</button></div></div>
+          <p class="reel-help">Four projects. A closer look at each one below.</p>
+          <p class="sr-only" id="reel-announcement" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="courtside wrap"><span>Built with curiosity. Checked with evidence.</span><a href="#work">See the full lineup</a><span>SCROLL TO EXPLORE</span></div>
+    </section>
+    <div class="arena-ticker" aria-hidden="true"><div>ANALYTICS <i></i> WEB APPLICATIONS <i></i> CUSTOMER WORKFLOWS <i></i> OLU AKINDE <i></i> ANALYTICS <i></i> WEB APPLICATIONS <i></i> CUSTOMER WORKFLOWS <i></i> OLU AKINDE <i></i></div></div>
+    <div class="wrap arena-content">
     <div class="toolbar">
-      <p class="meta">Portfolio � December 2026</p>
+      <p class="meta">Portfolio · December 2026</p>
       <nav class="layout-nav" aria-label="Presentation layout">
         <span class="layout-caption">Layout</span>
         <a data-option="grid" href="portfolio.html?layout=grid">Evidence grid</a>
         <a data-option="notebook" href="portfolio.html?layout=notebook">Field notebook</a>
       </nav>
     </div>
-    <section class="intro" aria-labelledby="name">
-      <div class="intro-copy">
-        <p class="eyebrow">Business &amp; Information Systems � NJIT</p>
-        <h1 id="name">Olu Akinde</h1>
-        <p class="lede">I study where everyday systems slow people down, from a repair request waiting for an assignment to a commuter searching for the right campus desk.</p>
-        <p class="opportunity">I�m looking for a summer 2027 internship in analytics or technology delivery.</p>
-        <div class="actions">
-          <a class="button primary" href="#work">Inspect project evidence</a>
-          <a class="button secondary" href="resume.html">Read my r�sum�</a>
-        </div>
-      </div>
-      <figure class="feature" aria-labelledby="chart-heading">
-        <figcaption>
-          <p class="eyebrow">From the maintenance analysis</p>
-          <h2 id="chart-heading">Which jobs fill the queue?</h2>
-          <p class="fig-desc">Four most common categories in 3,199 synthetic requests.</p>
-        </figcaption>
-        <ol class="bars" aria-label="Request counts by category">
-          <li><span>Plumbing</span><span class="track" aria-hidden="true"><i style="--count:676"></i></span><strong>676</strong></li>
-          <li><span>HVAC</span><span class="track" aria-hidden="true"><i style="--count:508"></i></span><strong>508</strong></li>
-          <li><span>Furniture</span><span class="track" aria-hidden="true"><i style="--count:457"></i></span><strong>457</strong></li>
-          <li><span>Electrical</span><span class="track" aria-hidden="true"><i style="--count:429"></i></span><strong>429</strong></li>
-        </ol>
-        <a class="figure-link" href="https://github.com/oa356/residence-hall-operations-analysis/blob/main/reports/tables/category_summary.csv">View the category data</a>
-      </figure>
-    </section>
     <section id="work" aria-labelledby="work-heading" tabindex="-1">
       <div class="section-head">
-        <h2 id="work-heading">Selected work</h2>
+        <h2 id="work-heading">The project lineup<span>.</span></h2>
         <nav class="project-jumps" aria-label="Jump to a project">
   <a href="#finder">Campus Resource Finder</a>
   <a href="#bench-bolt">Bench &amp; Bolt</a>
@@ -74,18 +96,18 @@
   <header class="case-head">
     <p class="eyebrow">Individual application</p>
     <h3>Campus Resource Finder</h3>
-    <p class="stage">Local Django app � Fictional campus directory</p>
+    <p class="stage">Local Django app · Fictional campus directory</p>
   </header>
   <div class="case-story">
     <p><strong>Problem.</strong> A commuter may know the service they need without knowing its exact directory name. A misspelling such as <code>trasnit</code> should lead to a useful suggestion, with a clear way to keep the result.</p>
-    <p><strong>Solution and change.</strong> The literal-search research baseline grew into a local Django app with account sign-in, literal-first search and a labeled �Possible matches� fallback. Students can bookmark a service, return to private bookmarks and search history, browse categories, and update their display name or password. The five practice services are fictional.</p>
+    <p><strong>Solution and change.</strong> The literal-search research baseline grew into a local Django app with account sign-in, literal-first search and a labeled “Possible matches” fallback. Students can bookmark a service, return to private bookmarks and search history, browse categories, and update their display name or password. The five practice services are fictional.</p>
     <p><strong>My role and AI assistance.</strong> I chose the commuter task and set the search success criteria. Codex implemented the app and ran the previously recorded checks. The public research page explains the experiment; the authenticated app runs locally from the linked setup instructions.</p>
   </div>
   <div class="case-evidence">
     <h4>Checks and remaining review</h4>
     <p>On December 7, Codex reran the eight Django tests: all passed in 6.067 seconds. System and migration checks passed with Django 5.2.19 and WhiteNoise 6.12.0; the linked CI run also passed. The existing experiment records all five synthetic typos ranking the intended service in the top three. A current live browser walkthrough and the task-specific classmate finding, response, accepted fix and same-reviewer retry remain pending. The duration is automated test runtime, not a human task time.</p>
     <div class="links">
-      <a href="https://github.com/oa356/is218-class/tree/main/creative-exploration/app">Try locally � setup and code</a>
+      <a href="https://github.com/oa356/is218-class/tree/main/creative-exploration/app">Try locally · setup and code</a>
       <a href="https://is218-directory-search-exploration.akindemuyi18.chatgpt.site/#integrated-build">Research and recorded results</a>
       <a href="https://github.com/oa356/is218-class/blob/main/creative-exploration/app/finder/tests.py">Automated test cases</a>
       <a href="https://github.com/oa356/is218-class/actions/runs/47885188681">Passing creative-app CI</a>
@@ -95,26 +117,26 @@
 </article>
         <article class="case" id="bench-bolt" tabindex="-1">
   <header class="case-head">
-    <p class="eyebrow">Group project � Ashlee and Olu</p>
+    <p class="eyebrow">Group project · Ashlee and Olu</p>
     <h3>Bench &amp; Bolt</h3>
-    <p class="stage">Public browser demo � Python/SQLite workflow merged into the team repository</p>
+    <p class="stage">Public browser demo · Python/SQLite workflow merged into the team repository</p>
   </header>
   <div class="case-story">
     <p><strong>Problem.</strong> A fictional bike shop receives repair inquiries on paper and in messages. Staff need one saved queue to find request details and give riders a consistent status and next step.</p>
-    <p><strong>Try the website.</strong> Ashlee added a public customer and owner demo. Submit a fictional repair request on the Customer screen, then use Owner screen � Demo to review its status. Requests are saved only in the same browser and device; the owner role is simulated. A preferred day is a request, not a confirmed appointment.</p>
+    <p><strong>Try the website.</strong> Ashlee added a public customer and owner demo. Submit a fictional repair request on the Customer screen, then use Owner screen · Demo to review its status. Requests are saved only in the same browser and device; the owner role is simulated. A preferred day is a request, not a confirmed appointment.</p>
     <p><strong>Python workflow.</strong> The team repository also contains the integrated Flask/SQLite app, with customer receipt links, owner sign-in, a saved repair queue and server-enforced status changes. Its public backend hosting connection is pending; follow the setup instructions to run it locally. The earlier staff form and command-line queue share validation, storage and handoff rules.</p>
-    <p><strong>My role and AI assistance.</strong> I drafted the intake comparison, validation criteria and status rules with AI assistance; staff intake and validation are my documented team slice. Codex prepared the earlier browser implementation, integration checks and handoff. Ashlee added the public website and integrated customer access and owner protection with AI assistance. Her recorded manual CLI check is separate from these automated checks. Olu�s personal implementation review and the teammates� cross-reviews remain to be recorded.</p>
+    <p><strong>My role and AI assistance.</strong> I drafted the intake comparison, validation criteria and status rules with AI assistance; staff intake and validation are my documented team slice. Codex prepared the earlier browser implementation, integration checks and handoff. Ashlee added the public website and integrated customer access and owner protection with AI assistance. Her recorded manual CLI check is separate from these automated checks. Olu’s personal implementation review and the teammates’ cross-reviews remain to be recorded.</p>
   </div>
   <div class="case-evidence">
     <h4>Checks and remaining review</h4>
     <p>The earlier staff implementation passed 16 local tests, Ruff checks and fork CI on Ubuntu and Windows for commit 3a872ce. State classes and the transition table agreed on all 16 status pairs. PR #2 was merged on December 7. These recorded checks predate the later customer and owner integration. Codex opened the public demo and confirmed its Customer and Owner screen links; the current end-to-end journeys, phone and keyboard interaction, actual classmate feedback and retry remain to be checked.</p>
     <div class="links">
       <a href="https://ab2855.github.io/IS218-Portfolio/bench-and-bolt/">Open live browser demo</a>
-      <a href="https://github.com/ab2855/IS218_GroupCustomer#run-the-python-browser-app">Run Python app locally � setup</a>
+      <a href="https://github.com/ab2855/IS218_GroupCustomer#run-the-python-browser-app">Run Python app locally · setup</a>
       <a href="https://github.com/ab2855/IS218_GroupCustomer">Team implementation and handoff</a>
       <a href="https://github.com/ab2855/IS218_GroupCustomer/pull/2">Merged team pull request #2</a>
       <a href="https://github.com/ab2855/IS218_GroupCustomer/blob/main/VERIFICATION.md">Checks and limitations</a>
-      <a href="https://github.com/oa356/IS218_GroupCustomer/actions/runs/47879067193">Earlier staff implementation CI � Ubuntu and Windows</a>
+      <a href="https://github.com/oa356/IS218_GroupCustomer/actions/runs/47879067193">Earlier staff implementation CI · Ubuntu and Windows</a>
       <a href="https://github.com/ab2855/IS218_GroupCustomer/issues/1">Repair queue peer review issue #1</a>
     </div>
   </div>
@@ -123,16 +145,16 @@
   <header class="case-head">
     <p class="eyebrow">Portfolio design and delivery</p>
     <h3>An evidence-first portfolio</h3>
-    <p class="stage">Published December 7 � Improve &amp; Hand Off</p>
+    <p class="stage">Published December 7 · Improve &amp; Hand Off</p>
   </header>
   <div class="case-story">
-    <p><strong>Problem and reader.</strong> A technical hiring manager needs to distinguish my contribution from team and AI work, inspect a concrete result, then find my r�sum� and profiles. My near-term goal remains a summer 2027 internship in analytics or technology delivery.</p>
-    <p><strong>Decision and solution.</strong> Evidence grid is the default: a repeated problem, decision and check structure keeps stages and source links comparable. Field notebook presents the same content in full rows for sequential reading. The career research uses OpenAI�s Forward Deployed Engineer description as an example of customer-facing delivery; it is an experienced-role research source, not an internship opening or a claim of eligibility.</p>
-    <p><strong>Change, role and AI assistance.</strong> I chose the reader and evidence structure. Codex helped author and check the pages. This revision gives the creative app, repair queue and portfolio their own direct articles; updates the repair case with the merged implementation and Ashlee�s public browser demo; and places the remaining checks beside the claims. The established r�sum�, GitHub and LinkedIn destinations are retained.</p>
+    <p><strong>Problem and reader.</strong> A technical hiring manager needs to distinguish my contribution from team and AI work, inspect a concrete result, then find my résumé and profiles. My near-term goal remains a summer 2027 internship in analytics or technology delivery.</p>
+    <p><strong>Decision and solution.</strong> I chose a basketball arena theme with a suspended jumbotron that rotates through four projects. Pause and project selectors let readers hold a screen and open its full case study. The résumé and career research share the arena palette. Below the reel, Evidence grid is the default: a repeated problem, decision and check structure keeps stages and source links comparable. Field notebook presents the same content in full rows for sequential reading. The career research uses OpenAI’s Forward Deployed Engineer description as an example of customer-facing delivery; it is an experienced-role research source, not an internship opening or a claim of eligibility.</p>
+    <p><strong>Change, role and AI assistance.</strong> I chose the reader and evidence structure. Codex helped author and check the pages. This revision gives the creative app, repair queue and portfolio their own direct articles; updates the repair case with the merged implementation and Ashlee’s public browser demo; and places the remaining checks beside the claims. The established résumé, GitHub and LinkedIn destinations are retained.</p>
   </div>
   <div class="case-evidence">
     <h4>Checks and remaining review</h4>
-    <p>The November 30 log records matching content across both layouts, phone-width and keyboard checks, and working source navigation. Those are historical observations. On December 7, Codex verified the published article anchors, both layouts at 320 and 390 pixels without horizontal overflow, visible keyboard focus, Tab/Shift+Tab/Enter navigation and the r�sum� link. The current log records these AI-operated checks. An actual classmate�s layout comparison and any fix/retry remain pending in the portfolio issue; no endorsement or task time is claimed.</p>
+    <p>The November 30 log records matching content across both layouts, phone-width and keyboard checks, and working source navigation. Before the arena redesign on December 7, Codex verified the published article anchors, both layouts at 320 and 390 pixels without horizontal overflow, visible keyboard focus, Tab/Shift+Tab/Enter navigation and the résumé link. The current log records these AI-operated checks. An actual classmate’s layout comparison and any fix/retry remain pending in the portfolio issue; no endorsement or task time is claimed.</p>
     <div class="links">
       <a href="portfolio.html?layout=grid#work">Try the evidence grid</a>
       <a href="portfolio.html?layout=notebook#work">Compare the field notebook</a>
@@ -149,7 +171,7 @@
           <header class="case-head">
             <p class="eyebrow">Operations analytics</p>
             <h3>Residence Hall Maintenance</h3>
-            <p class="stage">Completed analysis � Synthetic data</p>
+            <p class="stage">Completed analysis · Synthetic data</p>
           </header>
           <div class="case-story">
             <p>Which jobs wait the longest for an owner? I cleaned a simulated residence-life work queue, analyzed assignment times with Python and SQL, and built an Excel dashboard.</p>
@@ -161,6 +183,7 @@
             <div class="links">
               <a href="https://github.com/oa356/residence-hall-operations-analysis">Project repository</a>
               <a href="https://github.com/oa356/residence-hall-operations-analysis/blob/main/reports/metrics.json">KPI results</a>
+              <a href="https://github.com/oa356/residence-hall-operations-analysis/blob/main/reports/tables/category_summary.csv">Category source data</a>
               <a href="https://github.com/oa356/residence-hall-operations-analysis/blob/main/dashboard/maintenance_operations_dashboard.xlsx">Excel dashboard</a>
             </div>
           </div>
@@ -169,13 +192,13 @@
     </section>
     <section class="build-record" id="integrated-build" aria-labelledby="integrated-build-heading" tabindex="-1">
       <div>
-        <p class="eyebrow">IS218 � Portfolio Review 3</p>
+        <p class="eyebrow">IS218 · Portfolio Review 3</p>
         <h2 id="integrated-build-heading">Integrated Build</h2>
       </div>
       <div class="build-details">
         <p>Evidence grid is the default for a technical internship reviewer. Each card puts the project stage, my contribution and supporting links together so they can be compared quickly. Field notebook gives each project a full row for reading the same story and evidence in sequence.</p>
-        <p><strong>Checked.</strong> Both layouts showed the same cases and links. At phone widths from 320 to 430 pixels, the cards stacked without horizontal scrolling. Tab and Enter reached the work, team evidence and r�sum�.</p>
-        <p id="portfolio-reader-check"><strong>Classmate task pending.</strong> Compare my Finder and Bench &amp; Bolt contributions, open the Finder�s verification, then locate the r�sum� and both profiles. Record where the reader hesitates and which layout helps them complete the task.</p>
+        <p><strong>Checked.</strong> Both layouts showed the same cases and links. At phone widths from 320 to 430 pixels, the cards stacked without horizontal scrolling. Tab and Enter reached the work, team evidence and résumé.</p>
+        <p id="portfolio-reader-check"><strong>Classmate task pending.</strong> Compare my Finder and Bench &amp; Bolt contributions, open the Finder’s verification, then locate the résumé and both profiles. Record where the reader hesitates and which layout helps them complete the task.</p>
         <nav class="links" aria-label="Integrated Build evidence">
           <a href="#work">Selected portfolio projects</a>
           <a href="index.html">Career research site</a>
@@ -187,13 +210,13 @@
     </section>
     <section class="build-record" id="improve-and-hand-off" aria-labelledby="improve-and-hand-off-heading" tabindex="-1">
   <div>
-    <p class="eyebrow">IS218 � Portfolio Review 4</p>
+    <p class="eyebrow">IS218 · Portfolio Review 4</p>
     <h2 id="improve-and-hand-off-heading">Improve &amp; Hand Off</h2>
   </div>
   <div class="build-details">
-    <p><strong>Changed.</strong> The portfolio now separates three project stories with direct links to the problem, solution, contribution, change and checks. The Bench &amp; Bolt article links Ashlee�s public browser demo, the current team repository and merged pull request. The Finder article distinguishes its public research page from the local authenticated app. This portfolio has its own case study and reader-focused handoff.</p>
-    <p><strong>Checked.</strong> On December 7, Codex checked the source references, published article anchors, both layouts at 320 and 390 pixels, visible keyboard focus, Tab/Shift+Tab/Enter navigation and the r�sum� link. The current verification log distinguishes these checks from the earlier November 30 observations and from human peer review. LinkedIn�s signed-out visibility and a physical r�sum� printout also remain unverified.</p>
-    <p id="portfolio-final-peer-check"><strong>Actual peer review pending.</strong> Ask a classmate to compare the Finder and Bench &amp; Bolt contributions, open a check for each, find the r�sum� and both profiles, then compare the two layouts. Record the exact hesitation or successful step in issue #1. Reply with the decision and reason, link any accepted change and check, and ask the same person to retry before closing feedback that led to a change.</p>
+    <p><strong>Changed.</strong> The portfolio now separates three project stories with direct links to the problem, solution, contribution, change and checks. The Bench &amp; Bolt article links Ashlee’s public browser demo, the current team repository and merged pull request. The Finder article distinguishes its public research page from the local authenticated app. This portfolio has its own case study and reader-focused handoff.</p>
+    <p><strong>Checked.</strong> On December 7, Codex checked the source references, published article anchors, both layouts at 320 and 390 pixels, visible keyboard focus, Tab/Shift+Tab/Enter navigation and the résumé link. The current verification log distinguishes these checks from the earlier November 30 observations and from human peer review. LinkedIn’s signed-out visibility and a physical résumé printout also remain unverified.</p>
+    <p id="portfolio-final-peer-check"><strong>Actual peer review pending.</strong> Ask a classmate to compare the Finder and Bench &amp; Bolt contributions, open a check for each, find the résumé and both profiles, then compare the two layouts. Record the exact hesitation or successful step in issue #1. Reply with the decision and reason, link any accepted change and check, and ask the same person to retry before closing feedback that led to a change.</p>
     <p><strong>Handoff.</strong> The source repository and dated verification log identify what can be reproduced and what remains open. The repair app has been merged into the team repository and has a public browser demo. Personal teammate cross-review and current end-to-end browser checks remain pending. The creative app has a fresh eight-test pass and still requires a live browser walkthrough and actual task-specific peer feedback. These limits remain visible instead of being replaced with simulated human results.</p>
     <nav class="links" aria-label="Improve and Hand Off evidence">
       <a href="portfolio.html#portfolio-case-study">Portfolio case study</a>
@@ -206,15 +229,17 @@
   </div>
 </section>
     <section class="contact" id="profiles" aria-labelledby="profiles-heading">
-      <div><p class="eyebrow">Professional profiles</p><h2 id="profiles-heading">R�sum� &amp; contact</h2></div>
+      <div><p class="eyebrow">Professional profiles</p><h2 id="profiles-heading">Résumé &amp; contact</h2></div>
       <div class="contact-links">
-        <a href="resume.html">Printable r�sum�</a>
+        <a href="resume.html">Printable résumé</a>
         <a href="https://www.linkedin.com/in/olumuyiwa-akinde-4950a9322">Connect on LinkedIn</a>
         <a href="https://github.com/oa356">My GitHub profile</a>
       </div>
     </section>
+    </div>
   </main>
-  <footer><div class="wrap foot-inner"><p>Olumuyiwa Akinde � NJIT</p><nav aria-label="Portfolio sources"><a href="index.html">Career research</a><a href="#integrated-build">Integrated Build</a></nav></div></footer>
+  <footer><div class="wrap foot-inner"><p>Olumuyiwa Akinde · NJIT</p><nav aria-label="Portfolio sources"><a href="index.html">Career research</a><a href="#integrated-build">Integrated Build</a></nav></div></footer>
+  <script src="arena.js" defer></script>
   <script>
     const currentLayout = document.documentElement.dataset.layout;
     document.querySelector('[data-option="' + currentLayout + '"]').setAttribute("aria-current", "page");
