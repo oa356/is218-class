@@ -26,7 +26,7 @@
   </header>
   <main id="main" class="wrap" tabindex="-1">
     <div class="toolbar">
-      <p class="meta">Portfolio · November 2026</p>
+      <p class="meta">Portfolio · December 2026</p>
       <nav class="layout-nav" aria-label="Presentation layout">
         <span class="layout-caption">Layout</span>
         <a data-option="grid" href="portfolio.html?layout=grid">Evidence grid</a>
@@ -63,51 +63,86 @@
       <div class="section-head">
         <h2 id="work-heading">Selected work</h2>
         <nav class="project-jumps" aria-label="Jump to a project">
-          <a href="#finder">Campus Resource Finder</a>
-          <a href="#bench-bolt">Bench &amp; Bolt</a>
-          <a href="#maintenance">Residence Hall Maintenance</a>
-        </nav>
+  <a href="#finder">Campus Resource Finder</a>
+  <a href="#bench-bolt">Bench &amp; Bolt</a>
+  <a href="#portfolio-case-study">This portfolio</a>
+  <a href="#maintenance">Residence Hall Maintenance</a>
+</nav>
       </div>
       <div class="cases">
         <article class="case" id="finder" tabindex="-1">
-          <header class="case-head">
-            <p class="eyebrow">Individual application</p>
-            <h3>Campus Resource Finder</h3>
-            <p class="stage">Working local app · November 2026</p>
-          </header>
-          <div class="case-story">
-            <p>A commuter types <code>trasnit</code>, finds Transit Desk under “Possible matches,” and bookmarks it. The bookmark returns in the student’s private dashboard after sign-in.</p>
-            <p>I chose the commuter workflow and set the search success criteria. Codex built the Django app and ran the checks. Literal matches come first. Suggestions appear when the literal search is empty.</p>
-          </div>
-          <div class="case-evidence">
-            <h4>What the checks showed</h4>
-            <p>Eight tests passed. All five synthetic typos put the intended service in the top three. The saved bookmark returned after sign-in and a server restart. The practice directory has five fictional services.</p>
-            <div class="links">
-              <a href="https://is218-directory-search-exploration.akindemuyi18.chatgpt.site/#integrated-build">Finder research and results</a>
-              <a href="https://github.com/oa356/is218-class/tree/main/creative-exploration/app">Django app and setup</a>
-              <a href="https://github.com/oa356/is218-class/blob/main/creative-exploration/app/finder/tests.py">Finder test cases</a>
-            </div>
-          </div>
-        </article>
+  <header class="case-head">
+    <p class="eyebrow">Individual application</p>
+    <h3>Campus Resource Finder</h3>
+    <p class="stage">Local Django app · Fictional campus directory</p>
+  </header>
+  <div class="case-story">
+    <p><strong>Problem.</strong> A commuter may know the service they need without knowing its exact directory name. A misspelling such as <code>trasnit</code> should lead to a useful suggestion, with a clear way to keep the result.</p>
+    <p><strong>Solution and change.</strong> The literal-search research baseline grew into a local Django app with account sign-in, literal-first search and a labeled “Possible matches” fallback. Students can bookmark a service, return to private bookmarks and search history, browse categories, and update their display name or password. The five practice services are fictional.</p>
+    <p><strong>My role and AI assistance.</strong> I chose the commuter task and set the search success criteria. Codex implemented the app and ran the previously recorded checks. The public research page explains the experiment; the authenticated app runs locally from the linked setup instructions.</p>
+  </div>
+  <div class="case-evidence">
+    <h4>Checks and remaining review</h4>
+    <p>On December 7, Codex reran the eight Django tests: all passed in 6.067 seconds. System and migration checks passed with Django 5.2.19 and WhiteNoise 6.12.0; the linked CI run also passed. The existing experiment records all five synthetic typos ranking the intended service in the top three. A current live browser walkthrough and the task-specific classmate finding, response, accepted fix and same-reviewer retry remain pending. The duration is automated test runtime, not a human task time.</p>
+    <div class="links">
+      <a href="https://github.com/oa356/is218-class/tree/main/creative-exploration/app">Try locally · setup and code</a>
+      <a href="https://is218-directory-search-exploration.akindemuyi18.chatgpt.site/#integrated-build">Research and recorded results</a>
+      <a href="https://github.com/oa356/is218-class/blob/main/creative-exploration/app/finder/tests.py">Automated test cases</a>
+      <a href="https://github.com/oa356/is218-class/actions/runs/47885188681">Passing creative-app CI</a>
+      <a href="https://github.com/oa356/is218-class/issues/2">Creative peer review issue #2</a>
+    </div>
+  </div>
+</article>
         <article class="case" id="bench-bolt" tabindex="-1">
-          <header class="case-head">
-            <p class="eyebrow">Group project</p>
-            <h3>Bench &amp; Bolt</h3>
-            <p class="stage">In progress · Design and acceptance checks</p>
-          </header>
-          <div class="case-story">
-            <p>A fictional bike shop needs to track walk-in repair inquiries. In the proposed flow, a rider who asks for Tuesday receives a reference number and a receipt marked “Pending review.”</p>
-            <p>With AI assistance, I drafted the staff and rider intake comparison, status rules and acceptance criteria. I checked the draft against the prepared repair-shop scenario and proposed taking the intake and validation slice.</p>
-          </div>
-          <div class="case-evidence">
-            <h4>What remains to test</h4>
-            <p>The planned end-to-end check traces a Tuesday inquiry from its receipt to the coordinator queue. Both should show the same reference and “Pending review.” Team ownership confirmation, implementation and this check are pending.</p>
-            <div class="links">
-              <a href="https://github.com/oa356/is218-class/blob/main/group-customer-studio/SPEC.md">Team spec and contributions</a>
-              <a href="https://github.com/oa356/is218-class/issues/3">Group review issue</a>
-            </div>
-          </div>
-        </article>
+  <header class="case-head">
+    <p class="eyebrow">Group project · Ashlee and Olu</p>
+    <h3>Bench &amp; Bolt</h3>
+    <p class="stage">Working local staff app · PR #2 awaits owner review and merge</p>
+  </header>
+  <div class="case-story">
+    <p><strong>Problem.</strong> A fictional bike shop receives repair inquiries on paper and in messages. Staff need one saved queue to enter a request, find its details and give a consistent status and next step.</p>
+    <p><strong>Solution and change.</strong> The shared CLI queue now has a proposed Flask staff intake form, queue and detail view using the same SQLite validation and workflow rules. A valid entry starts Pending review; staff can accept or decline it, then complete accepted work. A requested day is a preference, not a booking. The browser details and CLI handoff read the same saved record.</p>
+    <p><strong>My role and AI assistance.</strong> I drafted the intake comparison, validation criteria and status rules with AI assistance; staff intake and validation are my documented team slice. Codex prepared the browser implementation, integration checks and handoff. Ashlee’s recorded manual CLI check is separate from this AI-assisted work. Olu’s personal implementation review and the teammates’ cross-reviews remain to be recorded.</p>
+  </div>
+  <div class="case-evidence">
+    <h4>Checks and remaining review</h4>
+    <p>Sixteen local tests passed, including browser-client entry followed by a fresh CLI read. Ruff checks passed; State classes and the transition table agreed on all 16 status pairs. Fork CI passed on Ubuntu and Windows for implementation commit 3a872ce; the later PR documentation update leaves that code unchanged. PR #2 is open and unmerged. Live browser rendering, phone and keyboard interaction, the actual classmate entry/find task and a retry after any feedback change remain unverified.</p>
+    <div class="links">
+      <a href="https://github.com/oa356/IS218_GroupCustomer/tree/staff-intake-web-app#run-the-browser-app">Try locally · staff app setup</a>
+      <a href="https://github.com/oa356/IS218_GroupCustomer/tree/staff-intake-web-app">Implementation and handoff</a>
+      <a href="https://github.com/ab2855/IS218_GroupCustomer/pull/2">Team pull request #2</a>
+      <a href="https://github.com/oa356/IS218_GroupCustomer/blob/staff-intake-web-app/VERIFICATION.md">Checks and limitations</a>
+      <a href="https://github.com/oa356/IS218_GroupCustomer/actions/runs/47879067193">Verified implementation CI · Ubuntu and Windows</a>
+      <a href="https://github.com/ab2855/IS218_GroupCustomer/issues/1">Repair queue peer review issue #1</a>
+    </div>
+  </div>
+</article>
+        <article class="case" id="portfolio-case-study" tabindex="-1">
+  <header class="case-head">
+    <p class="eyebrow">Portfolio design and delivery</p>
+    <h3>An evidence-first portfolio</h3>
+    <p class="stage">Improve &amp; Hand Off · Current publication checks pending</p>
+  </header>
+  <div class="case-story">
+    <p><strong>Problem and reader.</strong> A technical hiring manager needs to distinguish my contribution from team and AI work, inspect a concrete result, then find my résumé and profiles. My near-term goal remains a summer 2027 internship in analytics or technology delivery.</p>
+    <p><strong>Decision and solution.</strong> Evidence grid is the default: a repeated problem, decision and check structure keeps stages and source links comparable. Field notebook presents the same content in full rows for sequential reading. The career research uses OpenAI’s Forward Deployed Engineer description as an example of customer-facing delivery; it is an experienced-role research source, not an internship opening or a claim of eligibility.</p>
+    <p><strong>Change, role and AI assistance.</strong> I chose the reader and evidence structure. Codex helped author and check the pages. This revision gives the creative app, repair queue and portfolio their own direct articles; updates the repair case from planning to an unmerged implementation; and places the remaining checks beside the claims. The established résumé, GitHub and LinkedIn destinations are retained.</p>
+  </div>
+  <div class="case-evidence">
+    <h4>Checks and remaining review</h4>
+    <p>The November 30 log records matching content across both layouts, phone-width and keyboard checks, and working source navigation. Those are historical observations. The current revision still needs its link, phone-width, keyboard and publication checks. An actual classmate’s layout comparison and any fix/retry remain pending in the portfolio issue; no endorsement or task time is claimed.</p>
+    <div class="links">
+      <a href="portfolio.html?layout=grid#work">Try the evidence grid</a>
+      <a href="portfolio.html?layout=notebook#work">Compare the field notebook</a>
+      <a href="index.html#openai">Chosen role and employer source</a>
+      <a href="https://github.com/oa356/is218-class/tree/main/career-research">Portfolio source</a>
+      <a href="https://github.com/oa356/is218-class/blob/main/career-research/docs/final-checks.md">Current verification log</a>
+      <a href="https://github.com/oa356/is218-class/blob/main/career-research/docs/checks.md">Historical verification log</a>
+      <a href="https://github.com/oa356/is218-class/issues/1">Portfolio peer review issue #1</a>
+      <a href="#improve-and-hand-off">Improve &amp; Hand Off checkpoint</a>
+    </div>
+  </div>
+</article>
         <article class="case" id="maintenance" tabindex="-1">
           <header class="case-head">
             <p class="eyebrow">Operations analytics</p>
@@ -148,6 +183,26 @@
         </nav>
       </div>
     </section>
+    <section class="build-record" id="improve-and-hand-off" aria-labelledby="improve-and-hand-off-heading" tabindex="-1">
+  <div>
+    <p class="eyebrow">IS218 · Portfolio Review 4</p>
+    <h2 id="improve-and-hand-off-heading">Improve &amp; Hand Off</h2>
+  </div>
+  <div class="build-details">
+    <p><strong>Changed.</strong> The portfolio now separates three project stories with direct links to the problem, solution, contribution, change and checks. The Bench &amp; Bolt article points to the actual staff-app branch and open pull request. The Finder article distinguishes its public research page from the local authenticated app. This portfolio has its own case study and reader-focused handoff.</p>
+    <p><strong>Checked.</strong> Current source, published links, both layout presentations, narrow-screen reflow and keyboard navigation are pending verification for this revision. The linked November 30 log records the earlier checks; it does not establish that this revision has passed. LinkedIn’s signed-out visibility and a physical résumé printout also remain unverified.</p>
+    <p id="portfolio-final-peer-check"><strong>Actual peer review pending.</strong> Ask a classmate to compare the Finder and Bench &amp; Bolt contributions, open a check for each, find the résumé and both profiles, then compare the two layouts. Record the exact hesitation or successful step in issue #1. Reply with the decision and reason, link any accepted change and check, and ask the same person to retry before closing feedback that led to a change.</p>
+    <p><strong>Handoff.</strong> The source repository and dated verification log identify what can be reproduced and what remains open. The repair app still requires repository-owner review/merge, personal teammate cross-review and live browser checks. The creative app has a fresh eight-test pass and still requires a live browser walkthrough and actual task-specific peer feedback. These limits remain visible instead of being replaced with simulated human results.</p>
+    <nav class="links" aria-label="Improve and Hand Off evidence">
+      <a href="portfolio.html#portfolio-case-study">Portfolio case study</a>
+      <a href="#finder">Creative project article</a>
+      <a href="#bench-bolt">Group project article</a>
+      <a href="https://github.com/oa356/is218-class/tree/main/career-research">Portfolio code and handoff</a>
+      <a href="https://github.com/oa356/is218-class/blob/main/career-research/docs/final-checks.md">Current verification log</a>
+      <a href="https://github.com/oa356/is218-class/issues/1">Peer task, response and retry</a>
+    </nav>
+  </div>
+</section>
     <section class="contact" id="profiles" aria-labelledby="profiles-heading">
       <div><p class="eyebrow">Professional profiles</p><h2 id="profiles-heading">Résumé &amp; contact</h2></div>
       <div class="contact-links">

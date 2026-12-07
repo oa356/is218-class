@@ -87,3 +87,9 @@ Two reasons to trust the work are inspectable artifacts and a candid account of 
 AI helped organize research, draft role summaries and build the research site. The source cards and verification log document the employer-page checks and open questions. Personal role fit, student contributions and partner observations require human confirmation.
 
 **Partner task** · Start from the homepage. Find one dated employer posting, show the detail that influenced the portfolio choice, then find the planned acceptance check. Identify one missing detail or unclear step and explain what would change the decision. Walkthrough and retry are pending. Record a specific observation in GitHub, add the owner’s response, link the accepted change and verification, and have the partner retry before resolving the issue.
+
+## Improve and Hand Off
+
+[Current portfolio checkpoint](https://is218-ai-career-research.akindemuyi18.chatgpt.site/portfolio#improve-and-hand-off) · [Portfolio project article](https://is218-ai-career-research.akindemuyi18.chatgpt.site/portfolio#portfolio-case-study) · [Creative article](https://is218-ai-career-research.akindemuyi18.chatgpt.site/portfolio#finder) · [Bench & Bolt article](https://is218-ai-career-research.akindemuyi18.chatgpt.site/portfolio#bench-bolt) · [Current verification log](docs/final-checks.md) · [Peer issue #1](https://github.com/oa356/is218-class/issues/1).
+
+The December 7 update refreshes the creative and group case studies, gives the portfolio its own direct project article, and places contribution, AI assistance, source, checks and remaining review beside the work. It preserves the two layouts, research site, résumé, real professional profiles and earlier Integrated Build evidence. The real classmate observation, resulting useful change and same-reviewer retry remain pending; AI checks do not fill that requirement. The full private career reflection stays in Canvas.

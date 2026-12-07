@@ -1,6 +1,63 @@
-# Finding a name · IS218 Creative Project Plan
+# Campus Resource Finder · Creative project record
 
 [Published programming research](https://is218-directory-search-exploration.akindemuyi18.chatgpt.site) · [Site source](dist/index.html) · [Repository](https://github.com/oa356/is218-class) · [Portfolio Plan site](https://is218-ai-career-research.akindemuyi18.chatgpt.site) · [Portfolio record](../career-research/README.md)
+
+## Improve and Hand Off
+
+**Review 4 · December 7, 2026.** [Published project record](https://is218-directory-search-exploration.akindemuyi18.chatgpt.site/#improve-and-hand-off) · [Runnable Django app and setup](app/README.md) · [Account and core-task tests](app/finder/tests.py) · [Passing CI run](https://github.com/oa356/is218-class/actions/runs/47885188681) · [Peer issue #2](https://github.com/oa356/is218-class/issues/2) · [Career research site](https://is218-ai-career-research.akindemuyi18.chatgpt.site/).
+
+**Changed.** Added [GitHub Actions checks](../.github/workflows/creative-checks.yml) and this final handoff record. The authenticated Django application code is unchanged in this review. The public research site presents the research and evidence; the account-based application runs locally using the setup below.
+
+**Checked.** On December 7, Codex ran the existing suite on Python **3.12.14**, Django **5.2.19** and WhiteNoise **6.12.0**: all **eight tests passed in 6.067 seconds**. `python manage.py check` reported no issues, and `python manage.py makemigrations --check --dry-run` reported no changes. [GitHub Actions run 47885188681](https://github.com/oa356/is218-class/actions/runs/47885188681), for [commit b68da0e](https://github.com/oa356/is218-class/commit/b68da0e), also passed the configuration, migration and test checks. The workflow runs for application/workflow changes on pushes and pull requests and can be started manually.
+
+### Reproduce the local application
+
+Clone [the repository](https://github.com/oa356/is218-class), then use the following commands from its root in WSL, Linux or macOS with Python 3.12+. The [application README](app/README.md) also carries the setup.
+
+```sh
+cd creative-exploration/app
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements.txt
+
+# Create the private key once for this local installation.
+python -c 'from pathlib import Path; import secrets; p=Path(".django-key"); f=p.open("x"); p.chmod(0o600); f.write(secrets.token_urlsafe(48)); f.close()'
+
+# Set this in each new terminal; reuse the same key and SQLite database.
+export DJANGO_SECRET_KEY="$(cat .django-key)"
+python manage.py migrate
+python manage.py check
+python manage.py makemigrations --check --dry-run
+python manage.py test --verbosity 2
+python manage.py runserver
+```
+
+Open [the local app](http://127.0.0.1:8000/). The five services and locations are fictional. The local `db.sqlite3` stores accounts and bookmarks across restarts; the database, virtual environment and private key are ignored by Git. Use throwaway accounts for the review.
+
+### Review the complete journey
+
+Give a reviewer the task below and let them work through it without live coaching. Record what they actually observe in [issue #2](https://github.com/oa356/is218-class/issues/2).
+
+1. **Account and core task.** Create a throwaway account, sign in and search for `trasnit`. Find **Transit Desk** under **Possible matches** and bookmark it. Check the immediate **Transit Desk saved.** message. Repeat the save and check **Transit Desk is already in your bookmarks.**; the bookmark count should remain one.
+2. **Return and private history.** Sign out, then sign in again. Find Transit Desk in **Your bookmarks (1)** with its saved date. Switch between Search and Categories; both use the same saved record. Stop and restart the local server, then confirm the bookmark remains.
+3. **Maintain the account.** Use **Display name** to change the displayed name. Use **Password** to change the password, supplying the current password. After signing out, the old password should fail and the new password should sign in; the changed name and bookmark should remain.
+4. **Second account.** Sign out and create another throwaway account. Its private dashboard should start empty. It may independently bookmark the same service. Sign back into the first account and confirm its own saved record remains.
+
+The automated suite additionally checks wrong credentials, duplicate registration, blank searches, an unknown service ID, rejected GET saves, missing CSRF tokens, forged owner values, expired sessions, logout revocation and revocation of another session after a password change. These are Codex-executed checks, separate from the reviewer's own experience.
+
+### Final design and AI learning
+
+The default **Search first** presentation serves a commuter who remembers part of a name; **Categories** supports browsing. Both use the same Django authentication, search, save and owner-filtered dashboard. [Views](app/finder/views.py) take ownership from the signed-in session; [models](app/finder/models.py) enforce one bookmark per user and service. The dashboard's count and dated recent bookmarks are the non-game equivalents of saved results and private history.
+
+The [search implementation](app/finder/search.py) keeps literal matching and typo suggestions as separate functions in an ordered Strategy flow. The simpler conditional comparison produced the same labels and results on all **12** fixed cases. Keeping named steps makes the fallback independently replaceable, with an extra loop to trace. Literal results take priority; suggestions remain labeled **Possible matches** so a user checks the service before saving it.
+
+Codex helped implement the application and presentations, proposed the Python typo fallback, ran the checks and added CI and handoff documentation. The expectation was typo recovery without disturbing literal results. On the five-service fixture, the fallback recovered **5/5** typo targets in the top three, preserved **4/4** literal lists and produced no suggestions for **3/3** unrelated inputs. Those results support this bounded catalog; the next experiment is to collect ambiguous queries and close service-name pairs from a commuter before changing the threshold. The lesson for the next build is to define expected cases first and verify authentication, ownership and stored results independently of the visible screen.
+
+### Peer feedback and remaining handoff
+
+A task-specific human observation, the owner's decision, a linked change and the same reviewer's retry are still **pending** in [issue #2](https://github.com/oa356/is218-class/issues/2). The earlier Codex walkthrough suggested save confirmation, and Review 3 implemented and checked that feedback; this does not establish a real peer's change-and-retry loop. The existing broad “app was good” statement gives no task-specific observation or retry evidence.
+
+After the real walkthrough, record the page or step, what the reviewer saw, what they expected and why it mattered. Reply with a decision to act, investigate, defer or decline. For an accepted change, link the actual revision and checks, then ask the same reviewer to retry before closing the issue. CI and this handoff are complete; the real peer loop remains open.
 
 ## Integrated Build
 
@@ -112,4 +169,5 @@ AI helped draft the alternatives, fixture and planned checks. The source claims 
 | Pending | Partner opens the Fuse.js source, tries the two baseline queries, explains the fallback choice and identifies an assumption. Record the observation, the owner decision and any linked change, then ask the partner to retry. [Open peer review issue](https://github.com/oa356/is218-class/issues/2) |
 
 [Course project brief](https://github.com/kaw393939/is218-studio/blob/main/docs/projects/individual.md)
+
 

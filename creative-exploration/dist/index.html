@@ -81,6 +81,7 @@
     <div class="wrap bar">
       <span class="course">IS218 · Creative Project</span>
       <nav aria-label="Research sections">
+        <a href="#improve-and-hand-off">Improve and Hand Off</a>
         <a href="#integrated-build">Integrated Build</a>
         <a href="#concepts">Concepts</a>
         <a href="#journey">Stories</a>
@@ -96,6 +97,45 @@
     </div>
   </header>
   <main id="main" class="wrap">
+<section id="improve-and-hand-off" class="review" aria-labelledby="handoff-heading">
+  <div class="review-header">
+    <p class="review-status">Creative Project · Review 4 · December 7, 2026</p>
+    <h2 id="handoff-heading">Improve and Hand Off</h2>
+    <p>Find a service, save it to a private account, and find the same saved result when you return. This public page is the research and project record; the authenticated Django application runs locally from the linked setup.</p>
+  </div>
+  <nav class="review-links" aria-label="Final handoff evidence">
+    <a class="primary" href="https://github.com/oa356/is218-class/tree/main/creative-exploration/app#campus-resource-finder">Run the local Django app</a>
+    <a href="https://github.com/oa356/is218-class/blob/main/creative-exploration/README.md#improve-and-hand-off">Setup and complete review task</a>
+    <a href="https://github.com/oa356/is218-class/blob/main/creative-exploration/app/finder/tests.py">Account and ownership tests</a>
+    <a href="https://github.com/oa356/is218-class/actions/runs/47885188681">Passing GitHub Actions</a>
+    <a href="https://github.com/oa356/is218-class/issues/2">Peer review issue</a>
+    <a href="https://is218-ai-career-research.akindemuyi18.chatgpt.site/portfolio#finder">My project article</a>
+    <a href="https://is218-ai-career-research.akindemuyi18.chatgpt.site/">Separate career research</a>
+  </nav>
+  <div class="review-grid">
+    <article class="panel">
+      <h3>Task for a returning student</h3>
+      <p>Create a throwaway account in the local app, sign in, search for <code>trasnit</code>, and bookmark Transit Desk under <strong>Possible matches</strong>. Repeat the save and check that the count stays at one. Sign out and back in, then locate Transit Desk in <strong>Your bookmarks</strong>.</p>
+      <p>Update the display name and password using the current password. After a server restart, confirm that the updated account and bookmark remain. A second throwaway account should start with its own empty dashboard and save independently.</p>
+    </article>
+    <article class="panel">
+      <h3>What changed and what passed</h3>
+      <p>This review adds CI and reproducible handoff instructions. It does not claim a new app-code fix from a classmate. On December 7, Codex reran the existing app: <strong>eight tests passed in 6.067 seconds</strong> on Python 3.12.14, Django 5.2.19 and WhiteNoise 6.12.0. The system check found no issues and the migration check found no changes.</p>
+      <p>The linked GitHub Actions run passed the configuration, migration and test checks. Test time measures the automated suite, not a person's task time. The tests check account errors, session behavior, valid saves, duplicates, ownership isolation and account updates.</p>
+    </article>
+    <article class="panel">
+      <h3>Decision and AI assistance</h3>
+      <p>I chose the commuter task and search success criteria. Codex helped implement the Django app, compare literal search with typo suggestions, and run the checks. Named Strategy functions keep the fallback separate; literal matches stay first and approximate results are clearly labeled.</p>
+      <p>The recorded twelve-query experiment supported the small five-service fictional fixture. It does not establish performance on a real campus directory or a classmate's preference between Search first and Categories.</p>
+    </article>
+    <article class="panel">
+      <h3>Real peer review remains open</h3>
+      <p>Let a classmate complete the account, search, save and return task without coaching, then swap roles. The issue still needs a task-specific observation, an owner decision, a linked useful change and the same reviewer's retry.</p>
+      <p>The earlier general “app was good” note and AI-operated checks do not establish that review loop. Record the actual outcome in issue #2 before describing it as completed. Current browser checks and the human retry are separate from the automated test results.</p>
+    </article>
+  </div>
+</section>
+
     <section id="integrated-build" class="review" aria-labelledby="integrated-heading">
       <div class="review-header">
         <p class="review-status">Review 3 · November 30, 2026</p>
